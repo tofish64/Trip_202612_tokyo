@@ -221,40 +221,40 @@
     <Folder>
       <name>第4天(12/20,Sun) JR周遊券D1・越後湯澤雪物嚴選・GALA滑雪</name>
       <Placemark>
-        <name>🚆 JR 錦糸町駅 (07:10出發搭總武線快速往東京駅)</name>
-        <description>交通：JR總武線快速8分直達東京駅轉上越新幹線 | 全程使用JR東京廣域周遊券Day 1免費。</description>
+        <name>🚆 JR 錦糸町駅 (05:36出發搭總武線快速往東京駅)</name>
+        <description>交通：05:20從民宿出發，05:36搭總武線快速05:44抵東京駅地下月台(預留15分轉上越新幹線) | JR周遊券Day 1免費。</description>
         <styleUrl>#transport</styleUrl>
         <Point>
           <coordinates>139.81504,35.69631,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>🚆 JR 東京駅 (新幹線轉乘樞紐)</name>
-        <description>交通：轉乘上越新幹線「Toki / Tanigawa」往越後湯澤駅(約75–85分) | 防雷：務必提前免費劃6人指定席。</description>
+        <name>🚆 JR 東京駅 (06:08 首班上越新幹線 とき301号)</name>
+        <description>交通：搭06:08首班「とき301号」約74分於07:22直達越後湯澤駅 | 防雷：務必提前免費劃6人指定席，勿搭06:36次班以免趕不上09:00教練課。</description>
         <styleUrl>#transport</styleUrl>
         <Point>
           <coordinates>139.76779,35.67998,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>🚆 JR 越後湯澤駅 (先在此下車取雪具！)</name>
-        <description>地址：新潟県南魚沼郡湯沢町湯沢 | 防雷：務必在「越後湯澤駅」下車出西口取雪具，勿直搭GALA駅！</description>
+        <name>🚆 JR 越後湯澤駅 (07:22抵達・先在此下車取雪具！)</name>
+        <description>地址：新潟県南魚沼郡湯沢町湯沢 | 防雷：07:22下車出西口左轉1分取雪具，勿直搭GALA駅！</description>
         <styleUrl>#transport</styleUrl>
         <Point>
           <coordinates>138.80942,36.93588,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>🛍️ 雪物嚴選 越後湯澤店 (已預約雪具租借)</name>
-        <description>地址：〒949-6101 新潟県南魚沼郡湯沢町湯沢2448 | 營業：07:30–19:00 (最晚19:00歸還) | Google 4.8★(450+則) | 亮點：西口步行1分、全中文服務，領取已預約單板/雪衣/雪褲。</description>
+        <name>🛍️ 雪物嚴選 越後湯澤店 (07:30開門第一組取已預約雪具)</name>
+        <description>地址：〒949-6101 新潟県南魚沼郡湯沢町湯沢2448 | 營業：07:30–19:00 (最晚19:00歸還) | Google 4.8★(450+則) | 亮點：西口步行1分、全中文服務，07:30領取單板/雪衣/雪褲，08:20出發赴雪場。</description>
         <styleUrl>#shopping</styleUrl>
         <Point>
           <coordinates>138.80875,36.93585,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>🎡 GALA 湯澤滑雪場 (首選・12/19開山・6hr教練課)</name>
-        <description>地址：新潟県南魚沼郡湯沢町湯沢茅平1039-2 | 營業：2026/12/19起滑走開放 08:00–16:30 | Google 4.3★(3,400+則) | 亮點：與滑雪巨人學校教練會合上6小時單板課。</description>
+        <name>🎡 GALA 湯澤滑雪場 (首選・12/19開山・09:00–15:00 6hr教練課)</name>
+        <description>地址：新潟県南魚沼郡湯沢町湯沢茅平1039-2 | 營業：2026/12/19起滑走開放 08:00–16:30 | Google 4.3★(3,400+則) | 亮點：09:00準時與滑雪巨人學校教練會合上6小時單板課(至15:00)，16:00還裝備。</description>
         <styleUrl>#attraction</styleUrl>
         <Point>
           <coordinates>138.79955,36.95025,0</coordinates>
