@@ -428,17 +428,17 @@
       </Placemark>
     </Folder>
     <Folder>
-      <name>第7天(12/23,Wed) 押上直達成田T1・滿載返台</name>
+      <name>第7天(12/23,Wed) 押上直達成田T1・先退稅確認後托運返台</name>
       <Placemark>
-        <name>🛏️ 08:30 退房・墨田橫川民宿</name>
-        <description>確認護照、戰利品、行動電源隨身攜帶、垃圾依民宿規定分類後退房。</description>
+        <name>🛏️ 08:00 退房・墨田橫川民宿</name>
+        <description>提早於08:00退房以預留成田退稅確認時間；確認護照、免稅品與收據、行動電源隨身攜帶後退房。</description>
         <styleUrl>#hotel</styleUrl>
         <Point>
           <coordinates>139.81525,35.70535,0</coordinates>
         </Point>
       </Placemark>
       <Placemark>
-        <name>🚆 押上駅 (搭京成Access特急直達成田T1)</name>
+        <name>🚆 押上駅 (約08:25搭京成Access特急直達成田T1)</name>
         <description>交通：約55分免轉車直達成田機場第1航廈 (大人¥1,340 / 兒童¥670)。</description>
         <styleUrl>#transport</styleUrl>
         <Point>
@@ -446,8 +446,8 @@
         </Point>
       </Placemark>
       <Placemark>
-        <name>✈️ 成田機場 第1航廈北翼 4F (樂桃MM621 12:50起飛)</name>
-        <description>地址：千葉県成田市古込1-1 T1北翼4F | 航班：MM621 12:50→16:15桃園 | 防雷：樂桃在T1北翼！10:20前抵達報到，免稅店買Tokyo Banana、NY Perfect Cheese、ROYCE生巧。</description>
+        <name>✈️ 成田機場 第1航廈 4F (先免稅確認→北翼4F樂桃MM621 12:50起飛)</name>
+        <description>地址：千葉県成田市古込1-1 T1 4F | 退稅新制(2026/11/1起)：托運行李前先於4F KIOSK刷護照或連稅關Wi-Fi用VJW完成海關確認，再赴北翼4F樂桃報到(12:00關櫃)！</description>
         <styleUrl>#transport-air</styleUrl>
         <Point>
           <coordinates>140.38639,35.76472,0</coordinates>
