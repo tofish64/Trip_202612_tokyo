@@ -19,6 +19,8 @@
   let activeFoodFilter = "全部";
   let activeBudgetTier = "mid"; // "high" | "mid" | "low"
   let activeChecklistTab = 0;
+  let activeCouponFilter = "all"; // "all" | "trip" | "saved" | category
+  let couponSearchQuery = "";
 
   let mapInstance = null;
   let mapMarkersLayer = null;
@@ -26,6 +28,7 @@
 
   const CHECKLIST_STORAGE_KEY = "trip_202612_tokyo_checklist_v1";
   const THEME_STORAGE_KEY = "trip_202612_tokyo_theme_v1";
+  const COUPON_STORAGE_KEY = "trip_202612_tokyo_saved_coupons_v1";
 
   // --------------------------------------------------------------------------
   // Theme & Snowfall
@@ -821,6 +824,168 @@
   }
 
   // --------------------------------------------------------------------------
+  // Tourist Coupons Directory
+  // --------------------------------------------------------------------------
+  function loadSavedCoupons() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(COUPON_STORAGE_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderCoupons() {
+    const filterEl = document.getElementById("coupon-filters");
+    const gridEl = document.getElementById("coupon-grid");
+    if (!filterEl || !gridEl || !Array.isArray(DATA.coupons)) return;
+
+    const savedIds = loadSavedCoupons();
+    const tripCount = DATA.coupons.filter((c) => c.tripMatch).length;
+
+    const filters = [
+      { id: "all", label: `🌐 全部 (${DATA.coupons.length})` },
+      { id: "trip", label: `📍 本次行程必用 (${tripCount})` },
+      { id: "saved", label: `⭐ 已收藏 (${savedIds.length})` },
+      { id: "drugstore", label: "💊 藥妝美妝" },
+      { id: "electronics", label: "🔌 電器＆唐吉訶德" },
+      { id: "trip_malls", label: "🏬 行程商場＆Outlet" },
+      { id: "dept_sports", label: "🛍️ 百貨＆滑雪裝備" },
+      { id: "airport_pay", label: "✈️ 機場免稅＆支付" },
+    ];
+
+    filterEl.innerHTML = filters
+      .map(
+        (f) =>
+          `<button type="button" class="pill-btn ${
+            activeCouponFilter === f.id ? "active" : ""
+          }" data-filter="${f.id}">${f.label}</button>`
+      )
+      .join("");
+
+    filterEl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCouponFilter = btn.getAttribute("data-filter");
+        renderCoupons();
+      });
+    });
+
+    const q = couponSearchQuery.trim().toLowerCase();
+    const filtered = DATA.coupons.filter((c) => {
+      if (activeCouponFilter === "trip" && !c.tripMatch) return false;
+      if (activeCouponFilter === "saved" && !savedIds.includes(c.id)) return false;
+      if (
+        !["all", "trip", "saved"].includes(activeCouponFilter) &&
+        c.category !== activeCouponFilter
+      ) {
+        return false;
+      }
+      if (!q) return true;
+      const haystack = [
+        c.name,
+        c.categoryLabel,
+        c.discountBadge,
+        c.tripDay,
+        c.stores,
+        c.threshold,
+        c.howToUse,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+
+    if (filtered.length === 0) {
+      gridEl.innerHTML = `
+        <div class="coupon-empty">
+          ${
+            activeCouponFilter === "saved"
+              ? "目前尚未收藏任何優惠券！可點擊「🌐 全部」或「📍 本次行程必用」，再按卡片右上角「☆ 收藏常用」加入清單。"
+              : "找不到符合條件的優惠券，請嘗試清除搜尋字詞或切換分類。"
+          }
+        </div>`;
+      return;
+    }
+
+    gridEl.innerHTML = filtered
+      .map((c) => {
+        const isSaved = savedIds.includes(c.id);
+        const searchBtnHtml = c.searchQuery
+          ? `<a href="https://www.google.com/search?q=${encodeURIComponent(
+              c.searchQuery
+            )}" target="_blank" rel="noopener" class="btn btn-sm btn-outline">🔎 搜尋最新即時條碼</a>`
+          : "";
+        const officialBtnHtml = c.officialUrl
+          ? `<a href="${c.officialUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">${
+              c.officialLabel || "🔗 官方頁面"
+            }</a>`
+          : "";
+        const secondaryBtnHtml = c.secondaryUrl
+          ? `<a href="${c.secondaryUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-outline">${
+              c.secondaryLabel || "🔗 相關連結"
+            }</a>`
+          : "";
+
+        return `
+        <article class="coupon-card ${c.tripMatch ? "is-trip-match" : ""}">
+          <div class="coupon-card-top">
+            <div>
+              <div class="tag-row" style="margin-bottom:0.35rem;">
+                <span class="tag">${c.categoryLabel}</span>
+                ${
+                  c.tripMatch
+                    ? `<span class="tag tag-team">📍 ${c.tripDay}</span>`
+                    : ""
+                }
+              </div>
+              <h3 class="coupon-title">${c.name}</h3>
+            </div>
+            <button type="button" class="coupon-save-btn ${
+              isSaved ? "saved" : ""
+            }" data-coupon-id="${c.id}">
+              ${isSaved ? "★ 已收藏" : "☆ 收藏常用"}
+            </button>
+          </div>
+          <span class="coupon-discount-badge">${c.discountBadge}</span>
+          <div class="coupon-meta-list">
+            <div class="coupon-meta-item"><strong>🏪 沿線/適用店：</strong><span>${c.stores}</span></div>
+            <div class="coupon-meta-item"><strong>💴 優惠門檻：</strong><span>${c.threshold}</span></div>
+            <div class="coupon-meta-item"><strong>📱 使用方式：</strong><span>${c.howToUse}</span></div>
+            <div class="coupon-meta-item"><strong>📅 效期提醒：</strong><span>${c.validity}</span></div>
+          </div>
+          <div class="pitfall-box">${c.pitfall}</div>
+          <div class="venue-footer">
+            ${officialBtnHtml}
+            ${secondaryBtnHtml}
+            ${searchBtnHtml}
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    gridEl.querySelectorAll(".coupon-save-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-coupon-id");
+        const cur = loadSavedCoupons();
+        const next = cur.includes(id)
+          ? cur.filter((x) => x !== id)
+          : [...cur, id];
+        localStorage.setItem(COUPON_STORAGE_KEY, JSON.stringify(next));
+        renderCoupons();
+      });
+    });
+  }
+
+  function initCouponSearch() {
+    const input = document.getElementById("coupon-search");
+    if (!input) return;
+    input.addEventListener("input", () => {
+      couponSearchQuery = input.value;
+      renderCoupons();
+    });
+  }
+
+  // --------------------------------------------------------------------------
   // Boot
   // --------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", () => {
@@ -834,6 +999,8 @@
     renderFoodDirectory();
     initBudgetInputs();
     renderBudget();
+    initCouponSearch();
+    renderCoupons();
     renderChecklist();
   });
 })();

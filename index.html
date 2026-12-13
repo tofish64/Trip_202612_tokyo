@@ -23,12 +23,13 @@
       </a>
       <div class="nav-links">
         <a href="#festivals" class="nav-link">冬季限定</a>
-        <a href="#map-section" class="nav-link">互動地圖＆匯出</a>
-        <a href="#ski-jr" class="nav-link">JR周遊券＆滑雪決策</a>
+        <a href="#map-section" class="nav-link">互動地圖</a>
+        <a href="#ski-jr" class="nav-link">JR＆滑雪</a>
         <a href="#itinerary" class="nav-link">7天行程</a>
         <a href="#food-guide" class="nav-link">必吃美食</a>
         <a href="#budget" class="nav-link">三級預算</a>
         <a href="#tax-free" class="nav-link">退稅新制</a>
+        <a href="#coupons" class="nav-link">優惠券</a>
         <a href="#checklist" class="nav-link">行前清單</a>
       </div>
       <div class="nav-actions">
@@ -41,9 +42,10 @@
   <!-- 手機版底部固定快捷導覽列 -->
   <div class="mobile-bottom-nav" role="navigation" aria-label="手機快捷導覽">
     <a href="#map-section" class="mobile-tab"><span class="ico">🗺️</span><span>地圖</span></a>
-    <a href="#ski-jr" class="mobile-tab"><span class="ico">🏂</span><span>滑雪/JR</span></a>
+    <a href="#ski-jr" class="mobile-tab"><span class="ico">🏂</span><span>滑雪</span></a>
     <a href="#itinerary" class="mobile-tab"><span class="ico">📅</span><span>行程</span></a>
     <a href="#food-guide" class="mobile-tab"><span class="ico">🍽️</span><span>美食</span></a>
+    <a href="#coupons" class="mobile-tab"><span class="ico">🏷️</span><span>優惠券</span></a>
     <a href="#budget" class="mobile-tab"><span class="ico">💰</span><span>預算</span></a>
   </div>
 
@@ -93,6 +95,7 @@
         <a href="#itinerary" class="btn btn-primary">📅 瀏覽 7 天詳細行程</a>
         <a href="#map-section" class="btn btn-gold">🗺️ 開啟互動地圖 ＆ 下載 Full Map</a>
         <a href="2026_tokyo_yuzawa_trip.kml" download class="btn btn-outline">📥 下載 Google 我的地圖 KML</a>
+        <a href="#coupons" class="btn btn-outline">🏷️ 外國人優惠券</a>
       </div>
 
       <div class="quick-cards">
@@ -491,15 +494,47 @@
             <li><strong>Step 4｜領取退稅款</strong>：確認通過後，稅款將退回您市區綁定的信用卡／電支帳戶，或至指定機場退稅櫃檯／機台領取現金。</li>
           </ul>
           <div class="pitfall-box" style="margin-top:0.9rem;">
-            💡 <strong>打包小技巧</strong>：買完藥妝與果醬雖然不用密封袋了，仍建議全部集中在同一個大拉鍊袋或行李箱上層，萬一刷出紅燈才能一秒攤開給海關看！
+            💡 <strong>打包小技巧</strong>：買完藥妝與果醬雖然不用密封袋了，仍建議全部集中在同一個大拉鍊袋或行李箱上層，萬一刷出紅燈才能一秒攤開給海關看！<br />
+            👉 <a href="#coupons">購物結帳記得先刷下方「外國人優惠券（最高再折 7%～8%）」再登記退稅！</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 2026 日本外國人優惠券大彙整 -->
+  <section id="coupons" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">🏷️ 2026 外國旅客專屬省錢攻略</span>
+        <h2 class="section-title">日本外國人優惠券大彙整（一鍵開啟＆收藏）</h2>
+        <p class="section-desc">完整彙整本次 12/17–12/23 行程沿線會經過的<strong>輕井澤 Outlet、台場 DiverCity、晴空街道、澀谷 PARCO、成田 T1 免稅店、唐吉訶德、藥妝、電器、百貨、滑雪運動用品與 JCB／PayPay 回饋</strong>，支援篩選「📍 本次行程必用」與「⭐ 一鍵收藏常用券」。</p>
+      </div>
+
+      <div class="coupon-formula-banner">
+        <div class="coupon-formula-title">💡 2026/11/1 退稅新制 × 優惠券省錢正確結帳順序</div>
+        <div class="coupon-formula-steps">
+          <span class="formula-step">① 刷卡/付現<strong>前</strong>出示護照＋優惠券條碼（現場現折 5%～8%）</span>
+          <span class="route-arrow">→</span>
+          <span class="formula-step">② 先付「折後含稅價」並掃收據 QR 登錄退稅管道</span>
+          <span class="route-arrow">→</span>
+          <span class="formula-step">③ 12/23 成田 T1 托運前先過海關機台確認，再領回 10% 消費稅</span>
+        </div>
+      </div>
+
+      <div class="coupon-toolbar">
+        <div class="map-controls" id="coupon-filters" style="margin-bottom:0;"></div>
+        <div class="coupon-search-wrap">
+          <input id="coupon-search" type="search" placeholder="🔎 搜尋店名或關鍵字（例：唐吉訶德、輕井澤、藥妝、成田）" aria-label="搜尋優惠券" />
+        </div>
+      </div>
+
+      <div id="coupon-grid" class="coupon-grid"></div>
+    </div>
+  </section>
+
   <!-- Check List -->
-  <section id="checklist" class="section section-alt">
+  <section id="checklist" class="section">
     <div class="container">
       <div class="section-header">
         <span class="section-badge">🧳 必準備 · 必帶裝備 · 必買清單</span>
