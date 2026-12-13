@@ -443,8 +443,32 @@ window.TRIP_DATA = {
           pros: "能整團 6 人舒適用餐不拆桌、景觀絕佳、動線零浪費，完美銜接下午水上巴士。",
           cons: "價格屬於中高價位，與平價鰻魚飯相比略貴，但環境與省去排隊時間極超值。",
           pitfall:
-            "⚠️ 另有 3 家高分鰻魚飯備選（見下方美食比較表）：想走路就吃選晴空塔 6F「備長」(4.3★/1,600+則)、想吃老街炭香選「色川」(4.2★/750+則，須 10:45 排隊)、頂級老饕挑戰南千住「尾花」(4.3★/1,900+則，須 10:00 排隊)。",
+            "⚠️ 另有 4 家高分鰻魚飯備選（見下方美食比較表）：離民宿走路 4 分鐘的指定私房店「Unagi House 志の家」(4.6★/153則)、晴空塔 6F「備長」(4.3★/1,600+則)、街頭老店「色川」(4.2★/750+則，須 10:45 排隊)、頂級挑戰南千住「尾花」(4.3★/1,900+則，須 10:00 排隊)。",
           officialUrl: "https://www.unagi-maekawa.com/",
+        },
+        {
+          id: "d3-unagi-shinoya",
+          timeSlot: "11:30 – 13:00 (候補)",
+          category: "restaurant",
+          userPick: true,
+          name: "Unagi House Shinoya 志の家（志的家・民宿旁候選名店）",
+          lat: 35.70262,
+          lng: 139.81314,
+          rating: 4.6,
+          reviews: 153,
+          image: "images/unaju_eel.jpg",
+          tags: ["⭐ 指定候選名店", "民宿步行4分", "紀州備長炭直火"],
+          description:
+            "位於墨田區太平（就在橫川民宿隔壁街區！）的高評價私房炭烤鰻魚專賣店（舊名：鰻炭焼きすみだ太平）。嚴選宮崎、鹿兒島、愛知國產鰻魚，採用關東風先蒸後紀州備長炭直火燒烤，外微焦酥、內蓬鬆多汁，搭配甜度克制不膩的自家秘製醬汁；必吃「特上うな重」、超值「サービスうな丼」與特色「UTKG 鰻魚生蛋拌飯」。",
+          distance: "距橫川民宿僅約 360 公尺（步行 4–5 分鐘）；錦糸町北口步行 7 分",
+          price: "¥1,900 – ¥4,800 / 人（特上うな重 ¥4,800 / 上 ¥3,800 / 鰻丼 ¥1,900）",
+          hours: "11:30–15:00（L.O. 14:30）/ 17:00–21:30（L.O. 21:00）（週一公休，週六正常開）",
+          transit: "從民宿散步 4 分即達！餐後可走 10 分至押上/錦糸町搭車，或散步/搭計程車 6 分赴淺草水上巴士碼頭。",
+          pros: "Google 4.6★ 超高口碑、離民宿最近睡醒走路就能吃、價位比淺草老舖更親民且可線上預約！",
+          cons: "距離淺草吾妻橋水上巴士乘船處約 1.7 km（餐後需預留約 15–20 分鐘步行或搭計程車移動赴碼頭）。",
+          pitfall:
+            "⚠️ 建議提前於官網或 ぐるなび / 一休 / Retty 預訂 11:30 第一輪 6 人座位，吃完約 12:35 再搭 2 台計程車（車資約 ¥1,000/台）6 分鐘直衝吾妻橋碼頭搭 13:10/14:00 水上巴士最省力！",
+          officialUrl: "https://unashino.com/",
         },
         {
           id: "d3-waterbus",
@@ -1047,6 +1071,7 @@ window.TRIP_DATA = {
 
     // Day 3
     { name: "駒形前川 淺草本店 (首選鰻魚飯)", category: "restaurant", lat: 35.70825, lng: 139.79595, layers: ["day3"], rating: 4.1, reviews: 1200, summary: "6人可預約！隅田川景觀國產鰻魚飯", hours: "11:30–21:00", image: "images/unaju_eel.jpg" },
+    { name: "Unagi House 志の家 (志的家・民宿旁候補)", category: "restaurant", userPick: true, lat: 35.70262, lng: 139.81314, layers: ["day3","backup"], rating: 4.6, reviews: 153, summary: "離民宿步行4分！備長炭國產鰻與UTKG", hours: "11:30–15:00 / 17:00–21:30 (週一休)", image: "images/unaju_eel.jpg" },
     { name: "ひつまぶし名古屋備長 晴空塔6F", category: "restaurant", lat: 35.71002, lng: 139.81227, layers: ["backup"], rating: 4.3, reviews: 1600, summary: "備長炭直烤酥脆鰻魚三吃(可訂位)", hours: "11:00–23:00", image: "images/unaju_eel.jpg" },
     { name: "雷門 うなぎ 色川", category: "restaurant", lat: 35.70978, lng: 139.79662, layers: ["backup"], rating: 4.2, reviews: 750, summary: "1861百年碳烤老店(僅中午、不預約)", hours: "11:30–14:00", image: "images/unaju_eel.jpg" },
     { name: "尾花 (南千住頂級挑戰)", category: "restaurant", lat: 35.73135, lng: 139.79955, layers: ["backup"], rating: 4.3, reviews: 1900, summary: "關東東之橫綱(不預約、需排1.5hr+)", hours: "11:30–13:30", image: "images/unaju_eel.jpg" },

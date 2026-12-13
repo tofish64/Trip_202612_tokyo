@@ -178,6 +178,14 @@
         </Point>
       </Placemark>
       <Placemark>
+        <name>🍴 [Day3指定候選鰻魚飯] Unagi House 志の家 (志的家・民宿步行4分)</name>
+        <description>地址：〒130-0012 東京都墨田区太平3-19-3 昭栄ビル1F | 營業：11:30–15:00 / 17:00–21:30 (週一休) | Google 4.6★(153則) | 必吃：特上うな重(¥4,800)・UTKG鰻魚生蛋拌飯(¥2,200) | 亮點：距民宿步行4分、紀州備長炭直火烤、可預約。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.81314,35.70262,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
         <name>🚆 淺草水上巴士乘船處 (HIMIKO / HOTALUNA)</name>
         <description>地址：東京都台東区花川戸1-1-1 | 交通：隅田川未來型觀光船直達台場海濱公園(約55分) | 價格：大人¥2,000 / 小學生¥1,000 | 防雷：請於官網提前預訂座位。</description>
         <styleUrl>#transport</styleUrl>
