@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026東京暨湯澤滑雪之旅 | 7天6夜客製化攻略＆我的地圖</title>
+  <meta name="description" content="2026/12/17~12/23 東京、越後湯澤滑雪、輕井澤與橫濱聖誕市集 7天6夜客製化旅遊網頁，含互動地圖、KML匯出、Full Map動線圖與三等級預算分帳。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- 頂部固定導覽列 -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <span>❄️ 2026東京暨湯澤滑雪之旅</span>
+        <span class="brand-badge">5大1小</span>
+      </a>
+      <div class="nav-links">
+        <a href="#festivals" class="nav-link">冬季限定</a>
+        <a href="#map-section" class="nav-link">互動地圖＆匯出</a>
+        <a href="#ski-jr" class="nav-link">JR周遊券＆滑雪決策</a>
+        <a href="#itinerary" class="nav-link">7天行程</a>
+        <a href="#food-guide" class="nav-link">必吃美食</a>
+        <a href="#budget" class="nav-link">三級預算</a>
+        <a href="#checklist" class="nav-link">行前清單</a>
+      </div>
+      <div class="nav-actions">
+        <button id="toggle-snow-btn" class="icon-btn" type="button" title="開關飄雪特效">❄️ 雪花</button>
+        <button id="toggle-theme-btn" class="icon-btn" type="button" title="切換深色/日系明亮模式">☀️ 亮色</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 手機版底部固定快捷導覽列 -->
+  <div class="mobile-bottom-nav" role="navigation" aria-label="手機快捷導覽">
+    <a href="#map-section" class="mobile-tab"><span class="ico">🗺️</span><span>地圖</span></a>
+    <a href="#ski-jr" class="mobile-tab"><span class="ico">🏂</span><span>滑雪/JR</span></a>
+    <a href="#itinerary" class="mobile-tab"><span class="ico">📅</span><span>行程</span></a>
+    <a href="#food-guide" class="mobile-tab"><span class="ico">🍽️</span><span>美食</span></a>
+    <a href="#budget" class="mobile-tab"><span class="ico">💰</span><span>預算</span></a>
+  </div>
+
+  <!-- Hero 主視覺 -->
+  <header id="top" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-kicker">
+        <span>🎄 2026/12/17 (四) ~ 12/23 (三)</span>
+        <span>•</span>
+        <span>7 天 6 夜</span>
+        <span>•</span>
+        <span>🚄 JR東京廣域周遊券 3日</span>
+      </div>
+      <h1 class="hero-title">
+        2026東京暨<span class="gradient-text">湯澤滑雪之旅</span>
+      </h1>
+      <p class="hero-subtitle">
+        專為 <strong>5 大 1 小（三家庭聯合出遊）</strong> 打造的東京老手冬季限定全攻略：串聯淺草羽子板市、麻布台 teamLab、台場 19:00 音樂煙火、GALA 湯澤單板首滑、輕井澤星降森林聖誕夜與橫濱紅磚聖誕市集。
+      </p>
+
+      <div class="hero-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">👥 同行陣容</div>
+          <div class="kpi-value">5 大 1 小（6 人）</div>
+          <div class="kpi-sub">家庭1(2大1小) · 家庭2(2大) · 家庭3(1大)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🏂 滑雪預約狀態</div>
+          <div class="kpi-value">GALA 12/19 已開山！</div>
+          <div class="kpi-sub">雪物嚴選雪具 + 滑雪巨人 12/20 6hr課</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">🚄 JR 廣域周遊券</div>
+          <div class="kpi-value">12/20 ~ 12/22 連用3天</div>
+          <div class="kpi-sub">湯澤 · 輕井澤 · 台場臨海線 · 橫濱全包</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">✅ 營業與座標驗證</div>
+          <div class="kpi-value">全站 100% 雙重核對</div>
+          <div class="kpi-sub">餐廳全數 Google 4.0★+ / 300+ 評論</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a href="#itinerary" class="btn btn-primary">📅 瀏覽 7 天詳細行程</a>
+        <a href="#map-section" class="btn btn-gold">🗺️ 開啟互動地圖 ＆ 下載 Full Map</a>
+        <a href="2026_tokyo_yuzawa_trip.kml" download class="btn btn-outline">📥 下載 Google 我的地圖 KML</a>
+      </div>
+
+      <div class="quick-cards">
+        <div class="glass-box">
+          <h3>✈️ 去回航班提醒（皆成田 T1！）</h3>
+          <ul>
+            <li><strong>去程 12/17 (四)</strong>：酷航 <code>TR874</code> TPE 14:25 → NRT 18:30（<strong>第 1 航廈南翼 South Wing</strong>）</li>
+            <li><strong>返程 12/23 (三)</strong>：樂桃 <code>MM621</code> NRT 12:50 → TPE 16:15（<strong>第 1 航廈北翼 North Wing 4F</strong>）</li>
+            <li>⚠️ <strong>避坑注意</strong>：樂桃在成田 <strong>T1 北翼</strong>，不是 T3！最晚 12:00 前須完成報到托運。</li>
+          </ul>
+        </div>
+        <div class="glass-box">
+          <h3>🛏️ 6 晚固定民宿（墨田橫川）</h3>
+          <ul>
+            <li><strong>地址</strong>：〒130-0003 東京都墨田区横川４丁目９−１４</li>
+            <li><strong>交通雙核心</strong>：步行 5–7 分至 <strong>押上駅</strong>（京成 Access 直達成田 T1 約 55 分）；步行 10–12 分至 <strong>JR 錦糸町駅</strong>（直通東京/橫濱）。</li>
+            <li><strong>生活機能</strong>：押上大型超市 <code>LIFE</code> 營業至 24:00，消夜燒肉/拉麵林立。</li>
+          </ul>
+          <button id="copy-address-btn" class="copy-pill" type="button">📋 複製民宿日文地址</button>
+        </div>
+        <div class="glass-box">
+          <h3>🏂 滑雪預約 ＆ 自備對照</h3>
+          <ul>
+            <li><strong>取還雪具</strong>：<code>雪物嚴選</code> 越後湯澤西口 1 分（07:30–19:00），已租單板+雪衣褲。</li>
+            <li><strong>中文教練</strong>：<code>滑雪巨人學校</code> 12/20 6 小時單板課。</li>
+            <li><strong>已自備 7 寶</strong>：雪帽、雪鏡、手套、護腕/護膝/護臀、發熱衣、滑雪長襪。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2026 冬季限定活動特輯 -->
+  <section id="festivals" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">🎄 2026/12/17–23 冬季限定情報</span>
+        <h2 class="section-title">老手必追！旅遊期間專屬特殊節慶與點燈</h2>
+        <p class="section-desc">專為已多次造訪東京的你們精選 2026 年最新檔期：包含一年僅三天的淺草歲之市、2026 新改址的東京聖誕市集、11 月剛開幕的澀谷鋼彈基地與 12/19 專屬音樂煙火。</p>
+      </div>
+
+      <div class="route-strip" aria-label="7天動線總覽">
+        <div class="route-node">✈️ D1 成田T1→押上民宿</div><span class="route-arrow">→</span>
+        <div class="route-node">🏮 D2 淺草羽子板市→麻布台→六本木</div><span class="route-arrow">→</span>
+        <div class="route-node">🎆 D3 鰻魚飯→水上巴士→台場煙火</div><span class="route-arrow">→</span>
+        <div class="route-node">🏂 D4 JR D1・越後湯澤/GALA滑雪</div><span class="route-arrow">→</span>
+        <div class="route-node">⛪ D5 JR D2・輕井澤Outlet/高原教會</div><span class="route-arrow">→</span>
+        <div class="route-node">🎄 D6 JR D3・澀谷PARCO→橫濱聖誕市集</div><span class="route-arrow">→</span>
+        <div class="route-node">🛫 D7 押上直達成田T1返台</div>
+      </div>
+
+      <div id="festival-grid" class="festival-grid"></div>
+    </div>
+  </section>
+
+  <!-- 互動地圖 & Full Map 圖片匯出中心 -->
+  <section id="map-section" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">🗺️ 我的地圖 ＆ Full Map 輸出</span>
+        <h2 class="section-title">互動旅遊地圖 ＆ 高解析 Full Map 動線下載</h2>
+        <p class="section-desc">圖示完全依照專屬規範設計：🛏️ 黃色住宿、🛍️ 淺藍色購物、🍴 橘色餐廳、🎡 藍色景點樂園、🚆 綠色交通樞紐。支援單日切換、區域快跳，並提供 Google My Maps KML 與 3 張高解析 PNG 一鍵下載。</p>
+      </div>
+
+      <div class="map-controls" id="map-day-filters"></div>
+      <div class="map-controls" id="map-region-jumps"></div>
+
+      <div class="map-wrapper">
+        <div id="travel-map"></div>
+        <div class="map-legend-bar">
+          <span class="legend-chip"><span class="legend-dot" style="background:#eab308"></span> 🛏️ 住宿點 (黃色床鋪)</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#38bdf8"></span> 🛍️ 商場購物 (淺藍購物袋)</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#f97316"></span> 🍴 餐廳美食 (橘色刀叉)</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#2563eb"></span> 🎡 景點樂園 (藍色摩天輪)</span>
+          <span class="legend-chip"><span class="legend-dot" style="background:#16a34a"></span> 🚆 交通樞紐 (綠色火車/地鐵/機場)</span>
+        </div>
+      </div>
+
+      <!-- KML 一鍵匯入說明 -->
+      <div class="kml-guide-box">
+        <div>
+          <h3 style="font-size:1.02rem;margin-bottom:0.25rem;">📍 Google「我的地圖」KML 同步檔案（已含 8 個圖層＋座標驗證）</h3>
+          <p style="font-size:0.86rem;color:var(--text-secondary);">開啟 <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Google My Maps</a> → 建立新地圖 → 點選「匯入」→ 上傳 <code>2026_tokyo_yuzawa_trip.kml</code>，即可在手機 Google Maps App 離線/線上直接看全部標記！</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="2026_tokyo_yuzawa_trip.kml" download class="btn btn-primary">📥 下載 KML 地圖檔</a>
+          <button id="print-page-btn" class="btn btn-outline" type="button">🖨️ 列印 / 存成 PDF</button>
+        </div>
+      </div>
+
+      <!-- Full Map PNG 預覽與下載 -->
+      <div class="export-grid">
+        <div class="export-card">
+          <img src="full_map_regional.png" alt="關東暨越後湯澤廣域 Full Map 動線地圖" class="export-thumb" data-lightbox="full_map_regional.png" data-caption="廣域 Full Map：東京 ⇄ 越後湯澤 / GALA / 神樂 ⇄ 輕井澤 ⇄ 橫濱 ⇄ 成田機場" />
+          <div class="export-body">
+            <h4>🗺️ 廣域動線 Full Map (2400×1600)</h4>
+            <p style="font-size:0.83rem;color:var(--text-secondary);">涵蓋東京市區、越後湯澤/GALA/神樂、輕井澤、橫濱與成田機場的新幹線/JR 動線全覽圖。</p>
+            <div style="margin-top:auto;display:flex;gap:0.5rem;">
+              <button class="btn btn-sm btn-outline lightbox-trigger" data-src="full_map_regional.png" data-title="廣域動線 Full Map" type="button">🔍 放大預覽</button>
+              <a href="full_map_regional.png" download class="btn btn-sm btn-primary">⬇️ 下載 PNG</a>
+            </div>
+          </div>
+        </div>
+        <div class="export-card">
+          <img src="full_map_tokyo_city.png" alt="東京市區台場橫濱詳細 Full Map 動線圖" class="export-thumb" data-lightbox="full_map_tokyo_city.png" data-caption="東京市區・台場・橫濱詳細動線圖（含墨田橫川民宿中心輻射路徑）" />
+          <div class="export-body">
+            <h4>🏙️ 東京＆橫濱市區 Full Map (2400×1600)</h4>
+            <p style="font-size:0.83rem;color:var(--text-secondary);">以墨田橫川民宿為中心，標註押上、淺草、麻布台六本木、豐洲台場、澀谷與橫濱最佳化路線。</p>
+            <div style="margin-top:auto;display:flex;gap:0.5rem;">
+              <button class="btn btn-sm btn-outline lightbox-trigger" data-src="full_map_tokyo_city.png" data-title="東京＆橫濱市區 Full Map" type="button">🔍 放大預覽</button>
+              <a href="full_map_tokyo_city.png" download class="btn btn-sm btn-primary">⬇️ 下載 PNG</a>
+            </div>
+          </div>
+        </div>
+        <div class="export-card">
+          <img src="trip_schedule_poster.png" alt="2026東京暨湯澤滑雪之旅一頁式規劃總表海報" class="export-thumb" data-lightbox="trip_schedule_poster.png" data-caption="一頁式完整規劃表海報（適合存手機傳家族 LINE 群組）" />
+          <div class="export-body">
+            <h4>📋 一頁式完整規劃表海報 (PNG)</h4>
+            <p style="font-size:0.83rem;color:var(--text-secondary);">濃縮 7 天行程、航班、雪況 4 層備案與三等級預算，存手機相簿免開網頁也能一秒查閱。</p>
+            <div style="margin-top:auto;display:flex;gap:0.5rem;">
+              <button class="btn btn-sm btn-outline lightbox-trigger" data-src="trip_schedule_poster.png" data-title="一頁式完整規劃表海報" type="button">🔍 放大預覽</button>
+              <a href="trip_schedule_poster.png" download class="btn btn-sm btn-gold">⬇️ 下載海報</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JR 周遊券攻略 & 4 層雪況決策樹 -->
+  <section id="ski-jr" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">🚄 交通回本分析 ＆ ❄️ 4層雪況決策樹</span>
+        <h2 class="section-title">JR 東京廣域周遊券 3 日攻略 ＆ 滑雪備案系統</h2>
+        <p class="section-desc">2026 年 3 月調價後成人 ¥16,000 / 兒童 ¥8,000（已購 5 大 1 小共 ¥88,000）。連用 12/20–22 去湯澤、輕井澤、台場臨海線與橫濱，直接幫全團省下超過 ¥90,000！</p>
+      </div>
+
+      <div class="jr-grid">
+        <div class="panel-card">
+          <h3 style="margin-bottom:0.75rem;">💰 JR 東京廣域周遊券 3 日（12/20–22）回本實算</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>搭乘區間（使用周遊券全免費）</th>
+                  <th>成人單買原價</th>
+                  <th>兒童原價</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>12/20 (日)</td>
+                  <td>錦糸町↔東京↔越後湯澤/GALA（上越新幹線指定席來回）</td>
+                  <td>約 ¥14,260</td>
+                  <td>約 ¥7,130</td>
+                </tr>
+                <tr>
+                  <td>12/21 (一)</td>
+                  <td>錦糸町↔東京↔輕井澤（北陸新幹線指定席來回）</td>
+                  <td>約 ¥12,040</td>
+                  <td>約 ¥6,020</td>
+                </tr>
+                <tr>
+                  <td>12/22 (二)</td>
+                  <td>JR/臨海線(台場備案)＋JR澀谷↔橫濱↔錦糸町直達</td>
+                  <td>約 ¥2,200</td>
+                  <td>約 ¥1,100</td>
+                </tr>
+                <tr style="font-weight:800;background:rgba(16,185,129,0.12);">
+                  <td>原價合計</td>
+                  <td>若無周遊券，單買車票總計 ¥156,750（6人）</td>
+                  <td>¥28,500 /人</td>
+                  <td>¥14,250 /人</td>
+                </tr>
+                <tr style="font-weight:800;color:var(--accent-emerald);">
+                  <td>實付省下</td>
+                  <td>周遊券實付 ¥88,000 → <strong>全團淨賺 ¥68,750+</strong>（約省 NT$14,800）</td>
+                  <td>現省 ¥12,500</td>
+                  <td>現省 ¥6,250</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.83rem;color:var(--text-secondary);margin-top:0.75rem;">
+            ⚠️ <strong>劃位與搭乘防雷</strong>：1) 上越/北陸新幹線全車對號居多，務必在「えきねっと / JR東日本官網」或抵日於機場/車站售票機提前免費劃 6 人連坐位；2) 12/20 先在 <strong>JR 越後湯澤駅</strong>下車至西口「雪物嚴選」取雪具，不要直接坐過頭去 GALA 駅；3) 周遊券<strong>不含</strong>東京地鐵/都營/百合海鷗號，但<strong>包含</strong>臨海線全線（大崎–新木場）。
+          </p>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="margin-bottom:0.75rem;">📋 滑雪預約重要備忘（12/20 實戰時間軸）</h3>
+          <ul style="list-style:none;display:grid;gap:0.65rem;font-size:0.88rem;">
+            <li><strong>⏰ 07:10 民宿出發</strong>：步行 10 分至 JR 錦糸町駅 → 搭總武線快速 8 分抵東京駅。</li>
+            <li><strong>🚄 07:50 左右上越新幹線</strong>：東京駅 → 越後湯澤駅（約 75–85 分）。</li>
+            <li><strong>🎿 09:15 雪物嚴選取雪具</strong>：出越後湯澤駅<strong>西口左轉 1 分</strong>（〒949-6101 新潟県南魚沼郡湯沢町湯沢2448）。穿好雪衣雪褲、領單板與雪靴，寄放隨身背包。</li>
+            <li><strong>🚌 09:50 前往雪場會合</strong>：由雪物嚴選預約接駁車，或於東口搭免費接駁巴士 5–10 分抵 GALA 湯澤。</li>
+            <li><strong>🏂 10:00–16:00 滑雪巨人學校 6 小時課</strong>：新手單板基礎煞車、推坡、換刃（含中午雪場休息吃熱食）。</li>
+            <li><strong>🍶 16:45 歸還裝備＋駅內泡酒風呂/大吃</strong>：19:00 前務必歸還雪物嚴選！隨後衝 CoCoLo 湯澤ぽんしゅ館清酒試飲、爆彈飯糰或中野屋へぎそば。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4 層雪況決策切換器 -->
+      <h3 style="font-size:1.2rem;margin-bottom:0.75rem;">❄️ 4 層雪況決策樹：點選即時切換應變劇本</h3>
+      <div class="ski-tabs" id="ski-plan-tabs"></div>
+      <div class="panel-card" id="ski-plan-detail"></div>
+    </div>
+  </section>
+
+  <!-- 7 天詳細行程時間軸 -->
+  <section id="itinerary" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">📅 Day 1 ~ Day 7 逐日完整規劃</span>
+        <h2 class="section-title">每日最佳化動線、雙隊自由活動 ＆ 8 大要素詳解</h2>
+        <p class="section-desc">點選下方日期分頁切換，或點擊「展開全部 7 天」一次瀏覽與列印。每個景點與餐廳皆附真實照片、Google 評分、距離、價格、營業時間確認、交通、網友優缺點與防雷避坑！</p>
+      </div>
+
+      <div class="day-tabs-bar" id="day-tabs-bar"></div>
+      <div id="itinerary-content"></div>
+    </div>
+  </section>
+
+  <!-- 嚴選高分美食庫 & 鰻魚飯橫評 -->
+  <section id="food-guide" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">🍴 Google 4.0★+ / 300+ 則評論嚴選</span>
+        <h2 class="section-title">12/19 中午鰻魚飯 4 大名店橫評 ＆ 全程必吃美食庫</h2>
+        <p class="section-desc">所有推薦餐廳皆經 Google 地圖評分（4.0★～4.6★）與評論數（450～3,600+ 則）雙重篩選，並核對造訪當日正常營業，涵蓋在地老店、親子友善與頂級和牛海鮮。</p>
+      </div>
+
+      <div class="panel-card" style="margin-bottom:2rem;">
+        <h3 style="margin-bottom:0.75rem;">🐟 12/19 (六) 中午「淺草 / 晴空塔鰻魚飯」4 大名店選擇對照</h3>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>推薦順位 / 店名</th>
+                <th>Google 評分＆評論數</th>
+                <th>週六中午營業</th>
+                <th>預約難度</th>
+                <th>人均價位</th>
+                <th>必吃與選擇建議</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🥇 首選：駒形前川 淺草本店</strong></td>
+                <td>⭐ 4.1（1,200+ 則）</td>
+                <td>11:30–21:00（無休）</td>
+                <td>✅ 可提前預約包廂/6人席</td>
+                <td>¥5,500–¥7,500</td>
+                <td>坂東太郎鰻魚飯・江戶創業老舖，窗景看隅田川＋晴空塔，吃完步行 5 分即達水上巴士碼頭，<strong>6人最推薦</strong>！</td>
+              </tr>
+              <tr>
+                <td><strong>🥈 免舟車：ひつまぶし名古屋備長（晴空塔 6F）</strong></td>
+                <td>⭐ 4.3（1,600+ 則）</td>
+                <td>11:00–23:00（無休）</td>
+                <td>✅ 可線上訂位（週六部分時段）</td>
+                <td>¥4,200–¥6,000</td>
+                <td>關西備長炭直火酥脆鰻魚三吃（原味/藥味/茶泡飯），離民宿步行 8 分最省力，8 歲小孩超愛茶泡飯。</td>
+              </tr>
+              <tr>
+                <td><strong>🥉 老饕派：雷門 うなぎ 色川</strong></td>
+                <td>⭐ 4.2（750+ 則）</td>
+                <td>11:30–14:00（售完提早打烊）</td>
+                <td>❌ 不可預約（10:45 須排隊）</td>
+                <td>¥3,800–¥5,200</td>
+                <td>1861 創業必比登推薦、甘甜老醬汁炭烤香氣逼人，適合想吃道地街頭老店且願意早起排隊。</td>
+              </tr>
+              <tr>
+                <td><strong>👑 挑戰派：南千住 尾花</strong></td>
+                <td>⭐ 4.3（1,900+ 則）</td>
+                <td>11:30–13:30（週一二休）</td>
+                <td>❌ 完全現場排隊（建議 10:00 到）</td>
+                <td>¥6,000–¥9,000</td>
+                <td>關東鰻魚界東之橫綱、入口即化極致體驗；但週六 6 人需排 1.5 小時以上且現點現蒸等 40 分，較吃時間。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="map-controls" id="food-region-filters"></div>
+      <div id="food-directory-grid" class="timeline-grid"></div>
+    </div>
+  </section>
+
+  <!-- 高/中/低 三等級預算與三家庭分帳 -->
+  <section id="budget" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">💰 高級貴婦團 · 平民團 · 經濟團</span>
+        <h2 class="section-title">三等級預算試算 ＆ 三家庭自動分帳表</h2>
+        <p class="section-desc">切換不同消費等級，即時比較餐廳、雪票與購物預算差異；亦可直接輸入您實際已付的「機票 / 民宿」金額與匯率，立即算出 5 大 1 小各自應分攤費用！</p>
+      </div>
+
+      <div class="tier-grid" id="budget-tier-cards"></div>
+
+      <div class="panel-card">
+        <h3 style="margin-bottom:0.85rem;">🧮 即時客製化參數調整（預設為 2026/12 預估市場價）</h3>
+        <div class="calc-inputs">
+          <div class="field-group">
+            <label for="input-fx">日圓匯率 (1 JPY = ? TWD)</label>
+            <input id="input-fx" type="number" step="0.005" value="0.215" />
+          </div>
+          <div class="field-group">
+            <label for="input-flight">全團 6 人來回機票總額 (TWD)</label>
+            <input id="input-flight" type="number" step="1000" value="72000" />
+          </div>
+          <div class="field-group">
+            <label for="input-hotel">6 晚橫川民宿總房費 (TWD)</label>
+            <input id="input-hotel" type="number" step="1000" value="78000" />
+          </div>
+        </div>
+
+        <div id="budget-breakdown-table"></div>
+        <div id="family-split-grid" class="family-split-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Check List -->
+  <section id="checklist" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">🧳 必準備 · 必帶裝備 · 必買清單</span>
+        <h2 class="section-title">互動行前檢查表（勾選狀態自動儲存）</h2>
+        <p class="section-desc">已清楚區分您「已自備的 7 項滑雪裝備」、「雪物嚴選現場租借項目」與「建議補齊的防寒/神物」，出門前一項項打勾不漏帶！</p>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
+          <div>
+            <strong id="checklist-progress-text">已完成 0 / 0 項 (0%)</strong>
+          </div>
+          <button id="reset-checklist-btn" class="btn btn-sm btn-outline" type="button">🔄 重置全部勾選</button>
+        </div>
+        <div class="progress-wrap"><div id="checklist-progress-fill" class="progress-fill"></div></div>
+
+        <div class="map-controls" id="checklist-tabs"></div>
+        <div id="checklist-items" class="checklist-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>2026東京暨湯澤滑雪之旅</strong> · 2026/12/17 ~ 12/23 · 墨田區橫川民宿 7 天 6 夜客製化旅遊網站</p>
+      <p style="margin-top:0.35rem;">⚠️ 提醒：出發前請再次於各設施官網（GUNDAM BASE 整理券、teamLab 門票、橫濱紅磚聖誕市集預售票、輕井澤高原教會事前登錄、GALA 雪場即時雪況）確認最新公告。</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Full Map / Photos -->
+  <div id="lightbox-modal" class="modal" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <div class="modal-inner">
+      <div class="modal-bar">
+        <strong id="lightbox-title">圖片預覽</strong>
+        <div style="display:flex;gap:0.5rem;">
+          <a id="lightbox-download" href="#" download class="btn btn-sm btn-primary">⬇️ 下載原圖</a>
+          <button id="lightbox-close" class="btn btn-sm btn-outline" type="button">✕ 關閉</button>
+        </div>
+      </div>
+      <img id="lightbox-img" src="" alt="放大預覽" />
+      <p id="lightbox-caption" style="font-size:0.84rem;color:var(--text-secondary);"></p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

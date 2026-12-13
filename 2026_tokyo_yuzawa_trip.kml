@@ -1,0 +1,565 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>2026東京暨湯澤滑雪之旅 (12/17-12/23)</name>
+    <description>5大1小客製化行程 | 黃色床鋪:住宿 | 淺藍購物袋:商場購物 | 橘色刀叉:餐廳 | 藍色摩天輪:景點樂園 | 綠色:交通樞紐</description>
+    <Style id="hotel">
+      <IconStyle>
+        <color>ff00d7ff</color>
+        <scale>1.15</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/lodging.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="shopping">
+      <IconStyle>
+        <color>fff8bd38</color>
+        <scale>1.15</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/shopping.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="restaurant">
+      <IconStyle>
+        <color>ff1673f9</color>
+        <scale>1.15</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/dining.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="attraction">
+      <IconStyle>
+        <color>ffeb6325</color>
+        <scale>1.15</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/parks.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="transport">
+      <IconStyle>
+        <color>ff4aa316</color>
+        <scale>1.15</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/rail.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="transport-air">
+      <IconStyle>
+        <color>ff4aa316</color>
+        <scale>1.15</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/airports.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Folder>
+      <name>第1天(12/17,Thu) 抵達成田・墨田橫川民宿與晴空塔聖誕夜</name>
+      <Placemark>
+        <name>✈️ 成田國際機場 第1航廈南翼 (酷航TR874 18:30抵達)</name>
+        <description>地址：千葉県成田市古込1-1 | 交通：京成Access特急直達押上(約55分, ¥1,340) | 防雷：T1南翼入境，購Suica或用Apple Wallet西瓜卡最省時。</description>
+        <styleUrl>#transport-air</styleUrl>
+        <Point>
+          <coordinates>140.38639,35.76472,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚇 押上駅〈晴空塔前〉</name>
+        <description>交通樞紐：京成押上線/半藏門線/都營淺草線/東武晴空塔線 | 距離：步行5–7分至橫川民宿。</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>139.81345,35.71126,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🛏️ 墨田橫川民宿 (6晚固定住宿)</name>
+        <description>地址：〒130-0003 東京都墨田区横川4-9-14 | 亮點：Booking.com 6晚同地點免換宿，雙核心鄰近押上/錦糸町。</description>
+        <styleUrl>#hotel</styleUrl>
+        <Point>
+          <coordinates>139.81525,35.70535,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🛍️ LIFE セントラルスクエア押上駅前店 (大型超市)</name>
+        <description>地址：東京都墨田区押上1-10-3 | 營業：09:30–24:00 (藥妝至21:00) | Google 4.1★(1,400+則) | 亮點：採買草莓、牛奶、隔日早餐與暖暖包。</description>
+        <styleUrl>#shopping</styleUrl>
+        <Point>
+          <coordinates>139.81475,35.71005,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 東京晴空塔城「夢想聖誕 2026」點燈 &amp; 市集</name>
+        <description>地址：東京都墨田区押上1-1-2 | 營業：點燈16:00–23:00、4F聖誕市集11:00–22:00 | Google 4.5★(65,000+則) | 價格：免費參觀。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.81071,35.71005,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 焼肉ここから 錦糸町本店 (消夜燒肉首選)</name>
+        <description>地址：東京都墨田区江東橋2-6-14 | 營業：週一~六 17:00–翌05:00 | Google 4.3★(1,100+則) | 必吃：傳說厚切牛舌・橫膈膜 | 價格：¥4,000–¥5,500/人。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.81302,35.69462,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 双麺 錦糸町本店 (煮干魚介拉麵)</name>
+        <description>地址：東京都墨田区錦糸1-4-10 | 營業：11:00–23:30 | Google 4.1★(850+則) | 必吃：双麺醬油拉麵・炙燒叉燒 | 價格：¥1,000–¥1,400。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.81242,35.69792,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>第2天(12/18,Fri) 淺草羽子板市・麻布台之丘・六本木聖誕點燈</name>
+      <Placemark>
+        <name>🎡 淺草寺「歲之市・羽子板市 2026」(12/18最盛日)</name>
+        <description>地址：東京都台東区浅草2-3-1 | 營業：12/18(五) 09:00–19:30 | Google 4.5★(80,000+則) | 亮點：12/17-19限定傳統年末市集，12/18納之觀音最熱鬧，免費入場。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.79665,35.71476,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 浅草今半 国際通り本店 (百年黑毛和牛壽喜燒)</name>
+        <description>地址：東京都台東区西浅草3-1-12 | 營業：11:30–21:30(午間11:30–14:00) | Google 4.4★(3,500+則) | 必吃：和牛壽喜燒午膳 | 價格：午¥6,600~ / 晚¥15,000~ | 防雷：午膳不開放預約需11:00前排隊。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.79162,35.71352,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 とんかつ じゅうろく (淺草百名店炸豬排)</name>
+        <description>地址：東京都台東区浅草4-37-8 | 營業：11:30–14:30 / 18:00–22:00 (週一休) | Google 4.6★(650+則) | 必吃：品牌豚里肌炸豬排 | 價格：¥2,500–¥4,000 | 可預約。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.79592,35.71845,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 麻布台之丘 teamLab Borderless &amp; 聖誕市集 2026</name>
+        <description>地址：東京都港区麻布台1-2-4 | 營業：teamLab 10:00–21:00 (週五正常營業)；聖誕市集 11:00–21:00 | Google 4.6★(8,500+則) | 亮點：19攤聖誕美食+10m卡地亞樹 | 防雷：teamLab務必提前網購指定時段票。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.74083,35.66147,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 六本木之丘 櫸坂通點燈 &amp; 第20屆聖誕市集</name>
+        <description>地址：東京都港区六本木6-10-1 | 營業：17:00–23:00 (11/5–12/25) | Google 4.5★(12,000+則) | 亮點：97萬球SNOW&amp;BLUE白銀藍光與東京鐵塔同框，免費。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.72983,35.6602,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 入鹿 TOKYO 六本木 (米其林必比登拉麵)</name>
+        <description>地址：東京都港区六本木4-12-12 | 營業：11:00–21:00 (週一休) | Google 4.4★(3,100+則) | 必吃：牛肝菌醬油拉麵・四重高湯 | 價格：¥1,500–¥2,200 | 防雷：尖峰排隊40–60分，勿近20:30才去以免完售。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.73082,35.66418,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>第3天(12/19,Sat) 頂級鰻魚飯・水上巴士・雙隊台場與音樂煙火</name>
+      <Placemark>
+        <name>🍴 駒形前川 淺草本店 (首選鰻魚飯・6人可預約)</name>
+        <description>地址：東京都台東区駒形2-1-29 | 營業：11:30–21:00 (無休) | Google 4.1★(1,200+則) | 必吃：坂東太郎鰻魚飯 | 價格：¥5,500–¥7,500 | 亮點：隅田川景觀，步行5分達水上巴士碼頭。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.79595,35.70825,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 淺草水上巴士乘船處 (HIMIKO / HOTALUNA)</name>
+        <description>地址：東京都台東区花川戸1-1-1 | 交通：隅田川未來型觀光船直達台場海濱公園(約55分) | 價格：大人¥2,000 / 小學生¥1,000 | 防雷：請於官網提前預訂座位。</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>139.79812,35.71042,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🛍️ DiverCity 台場 &amp; THE GUNDAM BASE TOKYO (A隊)</name>
+        <description>地址：東京都江東区青海1-1-10 | 營業：10:00–21:00 (鋼彈基地7F) | Google 4.4★(22,000+則) | 亮點：1:1獨角獸鋼彈變身秀 | 防雷：週六常採事前抽選或09:00當日WEB整理券，未中者看外牆鋼彈後可轉往B隊。</description>
+        <styleUrl>#shopping</styleUrl>
+        <Point>
+          <coordinates>139.77441,35.62481,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 豐洲 千客萬來 &amp; 8F免費展望足湯 (B隊)</name>
+        <description>地址：東京都江東区豊洲6-5-1 | 營業：餐飲10:00–22:00 / 足湯09:00–22:00 | Google 4.0★(4,500+則) | 亮點：江戶街景吃鮪魚串、玉子燒與免費足湯眺望東京灣。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.78675,35.64485,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 Aqua City 台場 KUA`AINA 海景漢堡</name>
+        <description>地址：東京都港区台場1-7-1 4F | 營業：11:00–21:00 | Google 4.2★(1,100+則) | 必吃：酪梨莫札瑞拉漢堡 | 價格：¥1,800–¥2,500 | 亮點：直面彩虹大橋、親子超友善。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.7735,35.62776,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 台場海濱公園 (19:00 台場彩虹音樂煙火)</name>
+        <description>地址：東京都港区台場1-4 | 時間：12/19(六) 19:00 施放約5分鐘・1,300發特別音樂場 | 價格：免費 | 防雷：18:15前於自由女神像步道集合卡位，海風冷務必戴毛帽手套。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.77735,35.63108,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>第4天(12/20,Sun) JR周遊券D1・越後湯澤雪物嚴選・GALA滑雪</name>
+      <Placemark>
+        <name>🚆 JR 錦糸町駅 (07:10出發搭總武線快速往東京駅)</name>
+        <description>交通：JR總武線快速8分直達東京駅轉上越新幹線 | 全程使用JR東京廣域周遊券Day 1免費。</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>139.81504,35.69631,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 JR 東京駅 (新幹線轉乘樞紐)</name>
+        <description>交通：轉乘上越新幹線「Toki / Tanigawa」往越後湯澤駅(約75–85分) | 防雷：務必提前免費劃6人指定席。</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>139.76779,35.67998,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 JR 越後湯澤駅 (先在此下車取雪具！)</name>
+        <description>地址：新潟県南魚沼郡湯沢町湯沢 | 防雷：務必在「越後湯澤駅」下車出西口取雪具，勿直搭GALA駅！</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>138.80942,36.93588,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🛍️ 雪物嚴選 越後湯澤店 (已預約雪具租借)</name>
+        <description>地址：〒949-6101 新潟県南魚沼郡湯沢町湯沢2448 | 營業：07:30–19:00 (最晚19:00歸還) | Google 4.8★(450+則) | 亮點：西口步行1分、全中文服務，領取已預約單板/雪衣/雪褲。</description>
+        <styleUrl>#shopping</styleUrl>
+        <Point>
+          <coordinates>138.80875,36.93585,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 GALA 湯澤滑雪場 (首選・12/19開山・6hr教練課)</name>
+        <description>地址：新潟県南魚沼郡湯沢町湯沢茅平1039-2 | 營業：2026/12/19起滑走開放 08:00–16:30 | Google 4.3★(3,400+則) | 亮點：與滑雪巨人學校教練會合上6小時單板課。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>138.79955,36.95025,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 爆彈飯糰家 雪ん洞 &amp; ぽんしゅ館清酒博物館</name>
+        <description>地址：JR越後湯澤駅 CoCoLo湯澤內 | 營業：09:00–18:00/19:00 | Google 4.3★(3,200+則) | 必吃：一合南魚沼越光米巨無霸飯糰(鮭魚/明太子)+¥500五杯清酒試飲。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>138.80992,36.93625,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 そば処 中野屋 湯澤本店 (へぎそば・舞茸天婦羅)</name>
+        <description>地址：新潟県南魚沼郡湯沢町湯沢2-1-5 | 營業：11:00–20:00 (週四休) | Google 4.2★(2,600+則) | 必吃：2人份以上布海苔蕎麥麵+炸舞茸 | 價格：¥1,500–¥2,400 | 防雷：可用EPARK抽線上號碼牌。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>138.81055,36.93692,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 越後とんかつ 人参亭 (越後麻糬豬排)</name>
+        <description>地址：新潟県南魚沼郡湯沢町湯沢497-4 | 營業：11:30–20:30 (冬季無休) | Google 4.3★(1,200+則) | 必吃：特上里肌豬排定食+一口咖哩 | 價格：¥1,800–¥2,600 | 防雷：不可預約、建議17:30早吃。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>138.80885,36.93092,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>第5天(12/21,Mon) JR周遊券D2・輕井澤雪景Outlet・星降森林聖誕夜</name>
+      <Placemark>
+        <name>🚆 JR 輕井澤駅 (北陸新幹線約65分直達)</name>
+        <description>地址：長野県北佐久郡軽井沢町軽井沢 | 交通：東京駅搭北陸新幹線「淺間/白鷹號」約65分 | JR周遊券Day 2免費。</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>138.63686,36.34314,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 輕井澤王子大飯店滑雪場 (備案2・人工造雪超穩)</name>
+        <description>地址：長野県北佐久郡軽井沢町軽井沢 | 營業：10/31已開山 08:00–17:00 | Google 4.2★(1,800+則) | 亮點：若湯澤雙雪場無雪則改來此滑雪；若有滑到湯澤，本日可純逛街或讓新手輕鬆練習綠道。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>138.64337,36.33641,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🛍️ 輕井澤王子購物廣場 Outlet &amp; 明治亭醬汁豬排</name>
+        <description>地址：長野県北佐久郡軽井沢町軽井沢 | 營業：10:00–19:00 (明治亭至21:00) | Google 4.2★(14,000+則) | 亮點：240+品牌湖畔冬景血拼，明治亭豬排Google 4.0★(1,300+則)。</description>
+        <styleUrl>#shopping</styleUrl>
+        <Point>
+          <coordinates>138.63311,36.33916,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 舊輕井澤銀座通 &amp; 川上庵 本店 (石臼蕎麥麵)</name>
+        <description>地址：長野県北佐久郡軽井沢町軽井沢6-10 | 營業：11:00–22:00 (無休) | Google 4.1★(3,100+則) | 必吃：特上大蝦天婦羅冷/熱蕎麥麵+胡桃醬 | 價格：¥2,000–¥3,500。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>138.6352,36.3578,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 雲場池 (冬雪鏡池散步)</name>
+        <description>地址：長野県北佐久郡軽井沢町六本辻 | 營業：24小時免費 | Google 4.3★(4,500+則) | 亮點：冬季樹梢覆雪倒映湖面，步行平坦好走適合8歲孩童。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>138.62689,36.35209,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 星野榆樹街小鎮 &amp; 村民食堂 (信州味噌山賊燒)</name>
+        <description>地址：長野県北佐久郡軽井沢町星野 | 營業：11:30–21:30 (無休) | Google 4.1★(2,100+則) | 必吃：味噌山賊燒定食・信州和牛定食・丸山珈琲 | 價格：¥2,000–¥3,800。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>138.59044,36.35939,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 輕井澤高原教會「星降る森のクリスマス 2026」</name>
+        <description>地址：長野県北佐久郡軽井沢町星野 | 時間：19:30–21:30 | Google 4.4★(3,200+則) | 亮點：12/21(週一)免抽籤！只需於官網事前免費登錄即可入內欣賞數百盞燭光與星降聖誕樹。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>138.58917,36.35822,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>第6天(12/22,Tue) JR周遊券D3・澀谷鋼彈基地・橫濱紅磚聖誕市集</name>
+      <Placemark>
+        <name>🚆 JR 澀谷駅 (湘南新宿線28分直達橫濱)</name>
+        <description>交通：JR周遊券Day 3免費搭山手線/湘南新宿線/臨海線。</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>139.70078,35.65959,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🛍️ 澀谷 PARCO 5F「THE GUNDAM BASE SHIBUYA」(2026/11新開幕)</name>
+        <description>地址：東京都渋谷区宇田川町15-1 5F | 營業：11:00–21:00 | Google 4.4★(16,000+則) | 亮點：2026/11/20新開！同棟6F有Nintendo TOKYO＆寶可夢中心，B1有極味や鐵板漢堡排(Google 4.1★)。</description>
+        <styleUrl>#shopping</styleUrl>
+        <Point>
+          <coordinates>139.69875,35.66193,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 挽肉と米 澀谷店 (炭火和牛漢堡排)</name>
+        <description>地址：東京都渋谷区道玄坂2-28-1 3F | 營業：11:00–15:00 / 17:00–21:00 (週三休) | Google 4.4★(2,800+則) | 必吃：現烤和牛漢堡排3顆+羽釜白飯 | 價格：¥1,800–¥2,200 | 防雷：須網路預約。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.69745,35.65965,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 JR 櫻木町駅 &amp; YOKOHAMA AIR CABIN 都市纜車</name>
+        <description>地址：神奈川県横浜市中区桜木町1 | 交通：JR湘南新宿線抵橫濱轉根岸線1站即達 | 纜車票價：單程大人¥1,000 / 兒童¥500。</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>139.63102,35.45099,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 橫濱紅磚倉庫「Christmas Market 2026」&amp; bills</name>
+        <description>地址：神奈川県横浜市中区新港1-1 | 時間：11:00–22:00 (16:00點燈) | Google 4.3★(28,000+則) | 門票：アソビュー事前購票(8歲小學生以下免費！) | 亮點：12m巨型聖誕樹、德國美食與bills海景鬆餅。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.64292,35.4524,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 橫濱全港光雕秀「YORUNOYO 2026」大棧橋觀景點</name>
+        <description>地址：神奈川県横浜市中区海岸通1-1-4 | 時間：17:00–21:05 每30分演出5分鐘 | Google 4.4★(6,800+則) | 價格：免費 | 亮點：17:00由冰川丸汽笛聲揭開港灣40棟大樓連動燈光秀。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.64794,35.45194,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 勝烈庵 馬車道總本店 (1927創業橫濱炸豬排)</name>
+        <description>地址：神奈川県横浜市中区常盤町5-58-2 | 營業：11:00–21:30 (無休) | Google 4.2★(2,700+則) | 必吃：招牌四角形勝烈定食(腰內肉)+免費續白飯高麗菜 | 價格：¥2,200–¥3,200。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.63525,35.44655,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 橫濱中華街 萬珍樓本店 / 謝甜記 貮號店</name>
+        <description>地址：神奈川県横浜市中区山下町153 / 189-9 | 營業：11:00–21:30 | Google 4.3★(2,900+則) / 4.2★(2,100+則) | 必吃：萬珍樓烤鴨點心 / 謝甜記生米雞湯粥+炸雞。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.64585,35.44265,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 JR 橫濱駅 (搭JR橫須賀・總武線快速一車直達錦糸町)</name>
+        <description>交通：約37分免轉車直達JR錦糸町駅，周遊券Day 3免費涵蓋。</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>139.62264,35.46601,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>第7天(12/23,Wed) 押上直達成田T1・滿載返台</name>
+      <Placemark>
+        <name>🛏️ 08:30 退房・墨田橫川民宿</name>
+        <description>確認護照、戰利品、行動電源隨身攜帶、垃圾依民宿規定分類後退房。</description>
+        <styleUrl>#hotel</styleUrl>
+        <Point>
+          <coordinates>139.81525,35.70535,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🚆 押上駅 (搭京成Access特急直達成田T1)</name>
+        <description>交通：約55分免轉車直達成田機場第1航廈 (大人¥1,340 / 兒童¥670)。</description>
+        <styleUrl>#transport</styleUrl>
+        <Point>
+          <coordinates>139.81345,35.71126,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>✈️ 成田機場 第1航廈北翼 4F (樂桃MM621 12:50起飛)</name>
+        <description>地址：千葉県成田市古込1-1 T1北翼4F | 航班：MM621 12:50→16:15桃園 | 防雷：樂桃在T1北翼！10:20前抵達報到，免稅店買Tokyo Banana、NY Perfect Cheese、ROYCE生巧。</description>
+        <styleUrl>#transport-air</styleUrl>
+        <Point>
+          <coordinates>140.38639,35.76472,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>備案圖層(神樂滑雪場/雨天室內備案/備選美食)</name>
+      <Placemark>
+        <name>🎡 [雪況備案1] 神樂滑雪場 三俁纜車站</name>
+        <description>地址：新潟県南魚沼郡湯沢町三俣742 | 營業：2026/11/28已開山 08:00–16:30 | Google 4.3★(1,500+則) | 交通：越後湯澤東口1號乘車處搭南越後巴士約20分(備日圓現金)。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>138.77315,36.88565,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🛍️ [雨天/夜景備案] 丸之內仲通點燈 &amp; 東京車站一番街</name>
+        <description>地址：東京都千代田区丸の内 | 時間：16:00–24:00 (11/12–2/14) | 亮點：遇雨可直接走地下連通道逛東京車站一番街動漫街與拉麵街。</description>
+        <styleUrl>#shopping</styleUrl>
+        <Point>
+          <coordinates>139.76124,35.67517,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 [節慶備案] 東京聖誕市集 2026 芝公園會場</name>
+        <description>地址：東京都港区芝公園3-2 | 時間：12/4–12/25 11:00–22:00 | 提醒：2026已從神宮外苑改至芝公園與新豐洲舉辦，須預購門票。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.74753,35.65395,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 [台場B隊備案] 東京聖誕市集 2026 新豐洲會場</name>
+        <description>地址：東京都江東区豊洲6丁目(新豐洲駅旁) | 時間：11/20–12/25 | 亮點：與千客萬來僅隔一站百合海鷗號。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.78961,35.64852,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 [Day3備選鰻魚飯] ひつまぶし名古屋備長 (晴空塔6F)</name>
+        <description>地址：東京都墨田区押上1-1-2 6F | 營業：11:00–23:00 | Google 4.3★(1,600+則) | 必吃：炭火直烤鰻魚三吃 | 價格：¥4,200–¥6,000。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.81227,35.71002,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 [Day3備選鰻魚飯] 雷門 うなぎ 色川</name>
+        <description>地址：東京都台東区雷門2-6-11 | 營業：週六11:30–14:00(售完即止) | Google 4.2★(750+則) | 防雷：不可預約需10:45前排隊。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.79662,35.70978,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 [Day3頂級挑戰] 尾花 (南千住)</name>
+        <description>地址：東京都荒川区南千住5-33-1 | 營業：11:30–13:30 (週一二休) | Google 4.3★(1,900+則) | 防雷：不可預約且排隊1.5小時以上。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.79955,35.73135,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 [錦糸町備選] 真鯛らーめん 麺魚 本店</name>
+        <description>地址：東京都墨田区江東橋2-8-8 | 營業：11:00–21:00 | Google 4.1★(2,400+則) | 必吃：濃厚真鯛拉麵+雜炊飯。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.81398,35.69445,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 [湯澤備選] 越後維新 湯澤本店</name>
+        <description>地址：新潟県南魚沼郡湯沢町湯沢1704-4 | 營業：11:00–21:00 | Google 4.1★(1,100+則) | 必吃：魚沼米粉濃厚豚骨魚介沾麵。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>138.81325,36.94285,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 [輕井澤貴婦備選] ろぐ亭 本店 (和牛燒肉)</name>
+        <description>地址：長野県北佐久郡軽井沢町長倉3148-1 | 營業：11:30–14:30 / 17:00–21:00 | Google 4.2★(780+則) | 必吃：近江牛/信州和牛燒肉與涮涮鍋。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>138.59385,36.34745,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 [輕井澤咖啡] 丸山珈琲 輕井澤本店</name>
+        <description>地址：長野県北佐久郡軽井沢町軽井沢1154-10 | 營業：10:00–18:00 | Google 4.3★(1,200+則) | 必買：精品手沖咖啡與濾掛包。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>138.63105,36.34925,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🍴 [澀谷備選] かつ吉 澀谷店 (1958老舖炸豬排)</name>
+        <description>地址：東京都渋谷区渋谷3-9-10 B1F | 營業：11:00–22:00 | Google 4.3★(1,100+則) | 必吃：低溫油炸銘柄豚+青紫蘇飯吃到飽。</description>
+        <styleUrl>#restaurant</styleUrl>
+        <Point>
+          <coordinates>139.70495,35.65655,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 [澀谷傍晚順遊] 青之洞窟 SHIBUYA 2026</name>
+        <description>地址：渋谷公園通り~代々木公園並木道 | 時間：12/11–12/27 17:00–22:00 | 價格：免費 | 亮點：50萬球藍光+2026新登場THE BLUE TREE。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.7,35.66158,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>🎡 [橫濱空中景觀] YOKOHAMA AIR CABIN</name>
+        <description>地址：桜木町駅前~運河パーク | 時間：10:00–21:00 (無休) | 票價：單程大人¥1,000 / 兒童¥500。</description>
+        <styleUrl>#attraction</styleUrl>
+        <Point>
+          <coordinates>139.63499,35.45249,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

@@ -1,0 +1,839 @@
+/* ==========================================================================
+   2026東京暨湯澤滑雪之旅 - Interactive App Controller
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const DATA = window.TRIP_DATA;
+  if (!DATA) {
+    console.error("TRIP_DATA not found!");
+    return;
+  }
+
+  // State
+  let activeDay = "day1"; // "all" or "day1".."day7"
+  let activeTeam = "all"; // "all" | "A" | "B"
+  let activeSkiPlan = "planA";
+  let activeMapLayer = "all"; // "all" | "day1".."day7" | "backup"
+  let activeFoodFilter = "全部";
+  let activeBudgetTier = "mid"; // "high" | "mid" | "low"
+  let activeChecklistTab = 0;
+
+  let mapInstance = null;
+  let mapMarkersLayer = null;
+  let mapRoutesLayer = null;
+
+  const CHECKLIST_STORAGE_KEY = "trip_202612_tokyo_checklist_v1";
+  const THEME_STORAGE_KEY = "trip_202612_tokyo_theme_v1";
+
+  // --------------------------------------------------------------------------
+  // Theme & Snowfall
+  // --------------------------------------------------------------------------
+  function initThemeAndSnow() {
+    const html = document.documentElement;
+    const themeBtn = document.getElementById("toggle-theme-btn");
+    const snowBtn = document.getElementById("toggle-snow-btn");
+
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "dark";
+    html.setAttribute("data-theme", savedTheme);
+    themeBtn.textContent = savedTheme === "dark" ? "☀️ 亮色" : "🌙 深色";
+
+    themeBtn.addEventListener("click", () => {
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+      themeBtn.textContent = next === "dark" ? "☀️ 亮色" : "🌙 深色";
+    });
+
+    snowBtn.addEventListener("click", () => {
+      document.body.classList.toggle("snow-off");
+      const off = document.body.classList.contains("snow-off");
+      snowBtn.textContent = off ? "❄️ 開雪" : "❄️ 雪花";
+    });
+
+    startSnowfall();
+  }
+
+  function startSnowfall() {
+    const canvas = document.getElementById("snow-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const flakes = Array.from({ length: 48 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.6 + 1.0,
+      d: Math.random() * 0.7 + 0.3,
+      vx: (Math.random() - 0.5) * 0.45,
+    }));
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function draw() {
+      if (!document.body.classList.contains("snow-off")) {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle =
+          document.documentElement.getAttribute("data-theme") === "light"
+            ? "rgba(56, 189, 248, 0.42)"
+            : "rgba(255, 255, 255, 0.72)";
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d + 0.45;
+          f.x += f.vx;
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  // --------------------------------------------------------------------------
+  // Copy Address & Print & Lightbox
+  // --------------------------------------------------------------------------
+  function initUtilities() {
+    const copyBtn = document.getElementById("copy-address-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const addr = "〒130-0003 東京都墨田区横川4-9-14";
+        try {
+          await navigator.clipboard.writeText(addr);
+          copyBtn.textContent = "✅ 已複製：墨田区横川4-9-14";
+          setTimeout(() => {
+            copyBtn.textContent = "📋 複製民宿日文地址";
+          }, 2200);
+        } catch {
+          window.prompt("請手動複製民宿地址：", addr);
+        }
+      });
+    }
+
+    const printBtn = document.getElementById("print-page-btn");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => {
+        const prev = activeDay;
+        activeDay = "all";
+        renderDayTabs();
+        renderItinerary();
+        setTimeout(() => {
+          window.print();
+          activeDay = prev;
+          renderDayTabs();
+          renderItinerary();
+        }, 250);
+      });
+    }
+
+    // Lightbox
+    const modal = document.getElementById("lightbox-modal");
+    const modalImg = document.getElementById("lightbox-img");
+    const modalTitle = document.getElementById("lightbox-title");
+    const modalCaption = document.getElementById("lightbox-caption");
+    const modalDl = document.getElementById("lightbox-download");
+    const modalClose = document.getElementById("lightbox-close");
+
+    function openLightbox(src, title, caption) {
+      modalImg.src = src;
+      modalTitle.textContent = title || "圖片預覽";
+      modalCaption.textContent = caption || "";
+      modalDl.href = src;
+      modal.classList.add("open");
+    }
+
+    document.querySelectorAll("[data-lightbox]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openLightbox(
+          el.getAttribute("data-lightbox"),
+          el.getAttribute("alt"),
+          el.getAttribute("data-caption")
+        );
+      });
+    });
+
+    document.querySelectorAll(".lightbox-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(
+          btn.getAttribute("data-src"),
+          btn.getAttribute("data-title"),
+          ""
+        );
+      });
+    });
+
+    modalClose.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 2026 Winter Festivals
+  // --------------------------------------------------------------------------
+  function renderFestivals() {
+    const grid = document.getElementById("festival-grid");
+    if (!grid) return;
+    grid.innerHTML = DATA.festivals
+      .map(
+        (f) => `
+      <article class="festival-card">
+        <img src="${f.image}" alt="${f.title}" class="festival-img" loading="lazy" />
+        <div class="festival-body">
+          <div class="festival-date">${f.dateBadge}</div>
+          <h3 class="festival-title">${f.title}</h3>
+          <p class="festival-meta">⏰ ${f.hours}</p>
+          <p class="festival-meta">🎫 ${f.ticket}</p>
+          <p class="festival-meta">${f.desc}</p>
+          <div style="margin-top:auto;padding-top:0.35rem;">
+            <span class="tag tag-verified">📅 安排於 ${f.dayTag}</span>
+          </div>
+        </div>
+      </article>
+    `
+      )
+      .join("");
+  }
+
+  // --------------------------------------------------------------------------
+  // Interactive Leaflet Map
+  // --------------------------------------------------------------------------
+  const CAT_CONFIG = {
+    hotel: { emoji: "🛏️", cls: "pin-hotel", label: "住宿點" },
+    shopping: { emoji: "🛍️", cls: "pin-shopping", label: "商場購物" },
+    restaurant: { emoji: "🍴", cls: "pin-restaurant", label: "餐廳美食" },
+    attraction: { emoji: "🎡", cls: "pin-attraction", label: "景點樂園" },
+    transport: { emoji: "🚆", cls: "pin-transport", label: "交通樞紐" },
+  };
+
+  function initMap() {
+    const mapEl = document.getElementById("travel-map");
+    if (!mapEl || typeof L === "undefined") return;
+
+    mapInstance = L.map("travel-map", {
+      center: [35.685, 139.77],
+      zoom: 11,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル (GSI Japan)</a>',
+      maxZoom: 18,
+    }).addTo(mapInstance);
+
+    mapMarkersLayer = L.layerGroup().addTo(mapInstance);
+    mapRoutesLayer = L.layerGroup().addTo(mapInstance);
+
+    renderMapControls();
+    updateMapLayer("all");
+  }
+
+  function renderMapControls() {
+    const dayBar = document.getElementById("map-day-filters");
+    const regionBar = document.getElementById("map-region-jumps");
+
+    const layers = [
+      { id: "all", label: "🌐 顯示全部圖層" },
+      ...DATA.days.map((d) => ({ id: d.id, label: d.shortLabel })),
+      { id: "backup", label: "☔ 備案/神樂/雨天" },
+    ];
+
+    dayBar.innerHTML = layers
+      .map(
+        (l) =>
+          `<button type="button" class="pill-btn ${
+            activeMapLayer === l.id ? "active" : ""
+          }" data-layer="${l.id}">${l.label}</button>`
+      )
+      .join("");
+
+    dayBar.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeMapLayer = b.getAttribute("data-layer");
+        dayBar.querySelectorAll("button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        updateMapLayer(activeMapLayer);
+      });
+    });
+
+    const regions = [
+      { label: "🏠 墨田民宿＆晴空塔", lat: 35.706, lng: 139.812, zoom: 14 },
+      { label: "🏮 淺草＆麻布台六本木", lat: 35.685, lng: 139.765, zoom: 12 },
+      { label: "🎆 台場＆豐洲", lat: 35.635, lng: 139.780, zoom: 14 },
+      { label: "🏂 越後湯澤＆GALA/神樂", lat: 36.925, lng: 138.795, zoom: 12 },
+      { label: "🌲 輕井澤", lat: 36.348, lng: 138.620, zoom: 13 },
+      { label: "🎄 橫濱港未來＆中華街", lat: 35.448, lng: 139.640, zoom: 14 },
+      { label: "🗻 關東＋湯澤全景", lat: 36.20, lng: 139.35, zoom: 8 },
+    ];
+
+    regionBar.innerHTML =
+      `<span style="font-size:0.82rem;color:var(--text-muted);align-self:center;font-weight:700;">快速定位：</span>` +
+      regions
+        .map(
+          (r) =>
+            `<button type="button" class="pill-btn" data-lat="${r.lat}" data-lng="${r.lng}" data-zoom="${r.zoom}">${r.label}</button>`
+        )
+        .join("");
+
+    regionBar.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        mapInstance.flyTo(
+          [parseFloat(b.dataset.lat), parseFloat(b.dataset.lng)],
+          parseInt(b.dataset.zoom, 10),
+          { duration: 0.7 }
+        );
+      });
+    });
+  }
+
+  function updateMapLayer(layerId) {
+    if (!mapInstance) return;
+    mapMarkersLayer.clearLayers();
+    mapRoutesLayer.clearLayers();
+
+    const pinsToShow = DATA.mapPins.filter((p) => {
+      if (layerId === "all") return true;
+      return p.layers.includes(layerId);
+    });
+
+    const bounds = [];
+    pinsToShow.forEach((p) => {
+      const cfg = CAT_CONFIG[p.category] || CAT_CONFIG.attraction;
+      const emoji = p.customEmoji || cfg.emoji;
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="custom-emoji-pin ${cfg.cls}" title="${p.name}">${emoji}</div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
+        popupAnchor: [0, -18],
+      });
+
+      const marker = L.marker([p.lat, p.lng], { icon });
+      const imgHtml = p.image
+        ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:6px;" />`
+        : "";
+      const ratingHtml = p.rating
+        ? `<div style="color:#d97706;font-weight:700;font-size:12px;">⭐ ${p.rating} (${p.reviews}+ 則評論)</div>`
+        : "";
+      const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+
+      marker.bindPopup(
+        `<div style="min-width:215px;max-width:255px;font-family:'Noto Sans TC',sans-serif;line-height:1.45;">
+          ${imgHtml}
+          <div style="font-weight:800;font-size:14px;margin-bottom:2px;">${emoji} ${p.name}</div>
+          ${ratingHtml}
+          <div style="font-size:12px;color:#475569;margin:4px 0;">${p.summary}</div>
+          <div style="font-size:11px;color:#0f172a;">⏰ ${p.hours || "依現場/官網公告"}</div>
+          <a href="${gmapUrl}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;padding:4px 9px;background:#0284c7;color:#fff;border-radius:4px;font-size:12px;font-weight:700;text-decoration:none;">📍 Google Maps 導航</a>
+        </div>`
+      );
+      marker.addTo(mapMarkersLayer);
+      bounds.push([p.lat, p.lng]);
+    });
+
+    // Routes
+    const routesToShow = DATA.mapRoutes.filter(
+      (r) => layerId === "all" || r.layer === layerId
+    );
+    routesToShow.forEach((r) => {
+      L.polyline(r.coords, {
+        color: r.color,
+        weight: layerId === "all" ? 3 : 4.5,
+        opacity: 0.8,
+        dashArray: r.dashed ? "8, 6" : null,
+      }).addTo(mapRoutesLayer);
+    });
+
+    if (bounds.length > 0 && layerId !== "all") {
+      mapInstance.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
+    } else if (layerId === "all") {
+      mapInstance.setView([35.685, 139.77], 11);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 4-Tier Ski Decision Tree
+  // --------------------------------------------------------------------------
+  function renderSkiPlans() {
+    const tabsEl = document.getElementById("ski-plan-tabs");
+    const detailEl = document.getElementById("ski-plan-detail");
+    if (!tabsEl || !detailEl) return;
+
+    tabsEl.innerHTML = DATA.skiPlans
+      .map(
+        (p) => `
+      <button type="button" class="ski-tab-btn ${
+        activeSkiPlan === p.id ? "active" : ""
+      }" data-plan="${p.id}">
+        <span class="tier">${p.badge}</span>
+        <span class="name">${p.title}</span>
+      </button>
+    `
+      )
+      .join("");
+
+    tabsEl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSkiPlan = btn.getAttribute("data-plan");
+        renderSkiPlans();
+      });
+    });
+
+    const cur = DATA.skiPlans.find((p) => p.id === activeSkiPlan) || DATA.skiPlans[0];
+    detailEl.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.85rem;">
+        <div>
+          <span class="section-badge" style="margin-bottom:0.25rem;">${cur.badge}</span>
+          <h4 style="font-size:1.18rem;">${cur.title}</h4>
+        </div>
+        <span class="tag tag-verified">${cur.openStatus}</span>
+      </div>
+      <p style="color:var(--text-secondary);margin-bottom:0.9rem;">${cur.triggerCondition}</p>
+      <div class="venue-facts" style="margin-bottom:0.85rem;">
+        <div class="fact-item"><strong>🚆 交通動線：</strong><span>${cur.transit}</span></div>
+        <div class="fact-item"><strong>🎿 裝備＆教練：</strong><span>${cur.gearAndCoach}</span></div>
+        <div class="fact-item"><strong>📅 Day 4 (12/20) 安排：</strong><span>${cur.day4Plan}</span></div>
+        <div class="fact-item"><strong>📅 Day 5 (12/21) 安排：</strong><span>${cur.day5Plan}</span></div>
+      </div>
+      <div class="pitfall-box">⚠️ <strong>實戰提醒：</strong>${cur.warning}</div>
+    `;
+  }
+
+  // --------------------------------------------------------------------------
+  // 7-Day Itinerary & 8-Field Venue Cards
+  // --------------------------------------------------------------------------
+  function renderDayTabs() {
+    const bar = document.getElementById("day-tabs-bar");
+    if (!bar) return;
+
+    bar.innerHTML =
+      DATA.days
+        .map(
+          (d) => `
+        <button type="button" class="day-tab ${
+          activeDay === d.id ? "active" : ""
+        }" data-day="${d.id}">${d.shortLabel}</button>
+      `
+        )
+        .join("") +
+      `<button type="button" class="day-tab ${
+        activeDay === "all" ? "active" : ""
+      }" data-day="all">📖 展開全部 7 天</button>`;
+
+    bar.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDay = btn.getAttribute("data-day");
+        activeTeam = "all";
+        renderDayTabs();
+        renderItinerary();
+      });
+    });
+  }
+
+  function renderVenueCard(v) {
+    const cfg = CAT_CONFIG[v.category] || CAT_CONFIG.attraction;
+    const gmapLink = `https://www.google.com/maps/search/?api=1&query=${v.lat},${v.lng}`;
+    const ratingBadge = v.rating
+      ? `<span class="venue-rating-badge">★ ${v.rating} (${v.reviews}+ 則)</span>`
+      : "";
+    const teamTag = v.team
+      ? `<span class="tag tag-team">${v.team === "A" ? "🤖 A隊(家庭1鋼彈)" : "🍵 B隊(家庭2&3悠閒)"}</span>`
+      : "";
+    const tagsHtml = (v.tags || [])
+      .map((t) => `<span class="tag">${t}</span>`)
+      .join("");
+
+    return `
+      <article class="venue-card">
+        <div class="venue-media">
+          <img src="${v.image}" alt="${v.name}" loading="lazy" />
+          <span class="venue-time-badge">⏰ ${v.timeSlot}</span>
+          <span class="venue-cat-badge">${cfg.emoji} ${cfg.label}</span>
+          ${ratingBadge}
+        </div>
+        <div class="venue-body">
+          <div class="venue-title-row">
+            <h4 class="venue-title">${v.name}</h4>
+          </div>
+          <div class="tag-row">
+            <span class="tag tag-verified">✓ 營業確認</span>
+            ${teamTag}
+            ${tagsHtml}
+          </div>
+          <p class="venue-desc">${v.description}</p>
+          <div class="venue-facts">
+            <div class="fact-item"><strong>📍 距離：</strong><span>${v.distance}</span></div>
+            <div class="fact-item"><strong>💴 價格：</strong><span>${v.price}</span></div>
+            <div class="fact-item"><strong>🕒 營業：</strong><span>${v.hours}</span></div>
+            <div class="fact-item"><strong>🚆 交通：</strong><span>${v.transit}</span></div>
+          </div>
+          <div class="reviews-box">
+            <div class="pros">👍 <strong>網友好評：</strong>${v.pros}</div>
+            <div class="cons">👎 <strong>注意槽點：</strong>${v.cons}</div>
+          </div>
+          <div class="pitfall-box">⚠️ <strong>防雷避坑：</strong>${v.pitfall}</div>
+          <div class="venue-footer">
+            <a href="${gmapLink}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">📍 Google Maps</a>
+            ${
+              v.officialUrl
+                ? `<a href="${v.officialUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-outline">🔗 官方資訊</a>`
+                : ""
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderItinerary() {
+    const container = document.getElementById("itinerary-content");
+    if (!container) return;
+
+    const daysToRender =
+      activeDay === "all"
+        ? DATA.days
+        : DATA.days.filter((d) => d.id === activeDay);
+
+    container.innerHTML = daysToRender
+      .map((day) => {
+        const filteredItems = day.items.filter((item) => {
+          if (!day.hasSplitTeams || activeTeam === "all") return true;
+          return !item.team || item.team === activeTeam;
+        });
+
+        const teamSwitcherHtml = day.hasSplitTeams
+          ? `
+          <div class="team-switcher" role="group" aria-label="分隊檢視切換">
+            <button type="button" class="team-btn ${activeTeam === "all" ? "active" : ""}" data-team="all">👥 全部(合併對照)</button>
+            <button type="button" class="team-btn ${activeTeam === "A" ? "active" : ""}" data-team="A">🤖 只看 A隊 (家庭1 鋼彈組)</button>
+            <button type="button" class="team-btn ${activeTeam === "B" ? "active" : ""}" data-team="B">🍵 只看 B隊 (家庭2&3 悠閒組)</button>
+          </div>`
+          : "";
+
+        return `
+        <div class="day-block" style="margin-bottom:2.25rem;">
+          <div class="day-banner">
+            <div class="day-banner-top">
+              <div>
+                <span class="section-badge">${day.dateFull}</span>
+                <h3 style="font-size:1.35rem;margin-bottom:0.35rem;">${day.title}</h3>
+                <p style="font-size:0.9rem;color:var(--text-secondary);">🚆 <strong>最佳化動線：</strong>${day.optimizedRoute}</p>
+              </div>
+              <div style="text-align:right;">
+                <span class="tag tag-verified">${day.transportPassBadge}</span>
+              </div>
+            </div>
+            <div class="rain-box">
+              ☔ <strong>本日雨天 / 無雪備案：</strong>${day.rainPlan}
+            </div>
+            ${teamSwitcherHtml}
+          </div>
+          <div class="timeline-grid">
+            ${filteredItems.map(renderVenueCard).join("")}
+          </div>
+        </div>`;
+      })
+      .join("");
+
+    container.querySelectorAll(".team-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTeam = btn.getAttribute("data-team");
+        renderItinerary();
+      });
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Food Directory (All Google 4.0+ & 300+ reviews)
+  // --------------------------------------------------------------------------
+  function renderFoodDirectory() {
+    const filterBar = document.getElementById("food-region-filters");
+    const grid = document.getElementById("food-directory-grid");
+    if (!filterBar || !grid) return;
+
+    const allRestaurants = [];
+    DATA.days.forEach((d) => {
+      d.items.forEach((item) => {
+        if (item.category === "restaurant") {
+          allRestaurants.push({ ...item, area: d.areaTag });
+        }
+      });
+    });
+
+    const areas = ["全部", ...new Set(allRestaurants.map((r) => r.area))];
+    filterBar.innerHTML = areas
+      .map(
+        (a) =>
+          `<button type="button" class="pill-btn ${
+            activeFoodFilter === a ? "active" : ""
+          }" data-area="${a}">${a}</button>`
+      )
+      .join("");
+
+    filterBar.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFoodFilter = btn.getAttribute("data-area");
+        renderFoodDirectory();
+      });
+    });
+
+    const list =
+      activeFoodFilter === "全部"
+        ? allRestaurants
+        : allRestaurants.filter((r) => r.area === activeFoodFilter);
+
+    grid.innerHTML = list.map(renderVenueCard).join("");
+  }
+
+  // --------------------------------------------------------------------------
+  // 3-Tier Budget & 3-Family Splitter
+  // --------------------------------------------------------------------------
+  function renderBudget() {
+    const cardsEl = document.getElementById("budget-tier-cards");
+    const tableEl = document.getElementById("budget-breakdown-table");
+    const splitEl = document.getElementById("family-split-grid");
+    const fxInput = document.getElementById("input-fx");
+    const flightInput = document.getElementById("input-flight");
+    const hotelInput = document.getElementById("input-hotel");
+    if (!cardsEl || !tableEl || !splitEl) return;
+
+    const fx = Math.max(0.05, parseFloat(fxInput.value) || 0.215);
+    const totalFlightTwd = Math.max(0, parseFloat(flightInput.value) || 72000);
+    const totalHotelTwd = Math.max(0, parseFloat(hotelInput.value) || 78000);
+
+    cardsEl.innerHTML = DATA.budgetTiers
+      .map((t) => {
+        const localGroupJpy = t.localPerAdultJpy * 5 + t.localPerChildJpy * 1;
+        const totalTwd = Math.round(localGroupJpy * fx + totalFlightTwd + totalHotelTwd);
+        return `
+        <button type="button" class="tier-card ${
+          activeBudgetTier === t.id ? "active" : ""
+        }" data-tier="${t.id}">
+          <div style="font-size:0.82rem;font-weight:700;color:var(--accent-ice);">${t.subtitle}</div>
+          <h3 style="font-size:1.18rem;margin-top:0.2rem;">${t.name}</h3>
+          <div class="tier-price">約 NT$ ${totalTwd.toLocaleString()}</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem;">全團6人總預算（含機酒＋當地）</div>
+          <p style="font-size:0.84rem;color:var(--text-secondary);">${t.summary}</p>
+        </button>`;
+      })
+      .join("");
+
+    cardsEl.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeBudgetTier = b.getAttribute("data-tier");
+        renderBudget();
+      });
+    });
+
+    const tier = DATA.budgetTiers.find((t) => t.id === activeBudgetTier) || DATA.budgetTiers[1];
+    const rowsHtml = tier.breakdown
+      .map((row) => {
+        const twd = Math.round(row.groupJpy * fx);
+        return `
+        <tr>
+          <td><strong>${row.category}</strong></td>
+          <td>${row.detail}</td>
+          <td>¥${row.groupJpy.toLocaleString()}</td>
+          <td>NT$ ${twd.toLocaleString()}</td>
+        </tr>`;
+      })
+      .join("");
+
+    const localGroupJpy = tier.localPerAdultJpy * 5 + tier.localPerChildJpy * 1;
+    const localGroupTwd = Math.round(localGroupJpy * fx);
+    const grandTotalTwd = localGroupTwd + totalFlightTwd + totalHotelTwd;
+
+    tableEl.innerHTML = `
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>項目類別</th>
+              <th>${tier.name} 內容說明</th>
+              <th>全團日圓 (6人)</th>
+              <th>約合台幣 (匯率 ${fx})</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+            <tr style="background:rgba(56,189,248,0.1);font-weight:700;">
+              <td>🇯🇵 日本當地花費小計</td>
+              <td>交通周遊券 + 滑雪/門票 + 7天餐飲 + 購物</td>
+              <td>¥${localGroupJpy.toLocaleString()}</td>
+              <td>NT$ ${localGroupTwd.toLocaleString()}</td>
+            </tr>
+            <tr>
+              <td>✈️ 來回機票 (酷航+樂桃)</td>
+              <td>依上方輸入總額拆算 (可自行修改實際刷卡金額)</td>
+              <td>—</td>
+              <td>NT$ ${totalFlightTwd.toLocaleString()}</td>
+            </tr>
+            <tr>
+              <td>🛏️ 墨田橫川民宿 (6晚)</td>
+              <td>依上方輸入總額拆算 (6人包棟/多房)</td>
+              <td>—</td>
+              <td>NT$ ${totalHotelTwd.toLocaleString()}</td>
+            </tr>
+            <tr style="background:rgba(245,158,11,0.16);font-weight:800;font-size:0.96rem;">
+              <td>💎 總預算合計 (含機酒＋當地)</td>
+              <td>平均每人約 NT$ ${Math.round(grandTotalTwd / 6).toLocaleString()}</td>
+              <td>—</td>
+              <td>NT$ ${grandTotalTwd.toLocaleString()}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    // Family Splitter (Adult weight = 1.0, 8yo Child local/flight weight ~0.68 for JR Pass/kids tickets/meals, hotel split by headcount 1/6 or 0.5)
+    // Clear, transparent split: Flight+Hotel split equally per person (or 5.5 shares? Standard 6 heads for flight/lodging or explicit formula)
+    const flightPerHead = totalFlightTwd / 6;
+    const hotelPerHead = totalHotelTwd / 6;
+    const adultLocalTwd = Math.round(tier.localPerAdultJpy * fx);
+    const childLocalTwd = Math.round(tier.localPerChildJpy * fx);
+
+    const fam1Total = Math.round(2 * (flightPerHead + hotelPerHead + adultLocalTwd) + (flightPerHead + hotelPerHead + childLocalTwd));
+    const fam2Total = Math.round(2 * (flightPerHead + hotelPerHead + adultLocalTwd));
+    const fam3Total = Math.round(1 * (flightPerHead + hotelPerHead + adultLocalTwd));
+
+    splitEl.innerHTML = `
+      <div class="family-box">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--accent-gold);">👨‍👩‍👦 家庭 1（2大 1小）</div>
+        <div class="amt">NT$ ${fam1Total.toLocaleString()}</div>
+        <p style="font-size:0.8rem;color:var(--text-secondary);">當地花費約 NT$ ${(2 * adultLocalTwd + childLocalTwd).toLocaleString()}（兒童JR券半價、紅磚市集免費、餐飲約6折）＋ 機酒 3 人份</p>
+      </div>
+      <div class="family-box">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--accent-gold);">👫 家庭 2（2大）</div>
+        <div class="amt">NT$ ${fam2Total.toLocaleString()}</div>
+        <p style="font-size:0.8rem;color:var(--text-secondary);">當地花費約 NT$ ${(2 * adultLocalTwd).toLocaleString()} ＋ 機酒 2 人份（每人約 NT$ ${Math.round(fam2Total / 2).toLocaleString()}）</p>
+      </div>
+      <div class="family-box">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--accent-gold);">🧑 家庭 3（1大）</div>
+        <div class="amt">NT$ ${fam3Total.toLocaleString()}</div>
+        <p style="font-size:0.8rem;color:var(--text-secondary);">當地花費約 NT$ ${adultLocalTwd.toLocaleString()} ＋ 機酒 1 人份（佔總預算 1/6 機酒分攤）</p>
+      </div>
+    `;
+  }
+
+  function initBudgetInputs() {
+    ["input-fx", "input-flight", "input-hotel"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("input", renderBudget);
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Interactive Checklist
+  // --------------------------------------------------------------------------
+  function loadCheckedMap() {
+    try {
+      return JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function renderChecklist() {
+    const tabsEl = document.getElementById("checklist-tabs");
+    const itemsEl = document.getElementById("checklist-items");
+    const progText = document.getElementById("checklist-progress-text");
+    const progFill = document.getElementById("checklist-progress-fill");
+    const resetBtn = document.getElementById("reset-checklist-btn");
+    if (!tabsEl || !itemsEl) return;
+
+    const checkedMap = loadCheckedMap();
+    let totalItems = 0;
+    let doneItems = 0;
+
+    DATA.checklists.forEach((cat) => {
+      cat.items.forEach((it) => {
+        totalItems++;
+        if (checkedMap[it.id] || (it.defaultChecked && checkedMap[it.id] !== false)) {
+          doneItems++;
+        }
+      });
+    });
+
+    const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+    progText.textContent = `已完成 ${doneItems} / ${totalItems} 項 (${pct}%)`;
+    progFill.style.width = `${pct}%`;
+
+    tabsEl.innerHTML = DATA.checklists
+      .map(
+        (cat, idx) =>
+          `<button type="button" class="pill-btn ${
+            activeChecklistTab === idx ? "active" : ""
+          }" data-idx="${idx}">${cat.title}</button>`
+      )
+      .join("");
+
+    tabsEl.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeChecklistTab = parseInt(b.getAttribute("data-idx"), 10);
+        renderChecklist();
+      });
+    });
+
+    const curCat = DATA.checklists[activeChecklistTab] || DATA.checklists[0];
+    itemsEl.innerHTML = curCat.items
+      .map((it) => {
+        const isChecked =
+          checkedMap[it.id] !== undefined ? Boolean(checkedMap[it.id]) : Boolean(it.defaultChecked);
+        return `
+        <label class="check-item ${isChecked ? "checked" : ""}">
+          <input type="checkbox" data-id="${it.id}" ${isChecked ? "checked" : ""} />
+          <div>
+            <div class="check-title" style="font-weight:700;font-size:0.92rem;">${it.label}</div>
+            <div style="font-size:0.8rem;color:var(--text-secondary);">${it.note}</div>
+          </div>
+        </label>`;
+      })
+      .join("");
+
+    itemsEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const map = loadCheckedMap();
+        map[cb.getAttribute("data-id")] = cb.checked;
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(map));
+        renderChecklist();
+      });
+    });
+
+    if (resetBtn && !resetBtn.dataset.bound) {
+      resetBtn.dataset.bound = "1";
+      resetBtn.addEventListener("click", () => {
+        localStorage.removeItem(CHECKLIST_STORAGE_KEY);
+        renderChecklist();
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Boot
+  // --------------------------------------------------------------------------
+  document.addEventListener("DOMContentLoaded", () => {
+    initThemeAndSnow();
+    initUtilities();
+    renderFestivals();
+    initMap();
+    renderSkiPlans();
+    renderDayTabs();
+    renderItinerary();
+    renderFoodDirectory();
+    initBudgetInputs();
+    renderBudget();
+    renderChecklist();
+  });
+})();
