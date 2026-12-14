@@ -34,6 +34,7 @@
         <a href="#checklist" class="nav-link">清單</a>
       </div>
       <div class="nav-actions">
+        <button id="open-nav-drawer-btn" class="icon-btn icon-btn-accent" type="button" title="開啟全站分類總目錄">☰ 目錄</button>
         <button id="toggle-snow-btn" class="icon-btn" type="button" title="開關飄雪特效">❄️ 雪花</button>
         <button id="toggle-theme-btn" class="icon-btn" type="button" title="切換深色/日系明亮模式">☀️ 亮色</button>
       </div>
@@ -42,12 +43,12 @@
 
   <!-- 手機版底部固定快捷導覽列 -->
   <div class="mobile-bottom-nav" role="navigation" aria-label="手機快捷導覽">
-    <a href="#map-section" class="mobile-tab"><span class="ico">🗺️</span><span>地圖</span></a>
-    <a href="#ski-jr" class="mobile-tab"><span class="ico">🏂</span><span>滑雪</span></a>
     <a href="#itinerary" class="mobile-tab"><span class="ico">📅</span><span>行程</span></a>
+    <a href="#map-section" class="mobile-tab"><span class="ico">🗺️</span><span>地圖</span></a>
     <a href="#food-guide" class="mobile-tab"><span class="ico">🍽️</span><span>美食</span></a>
+    <a href="#souvenirs" class="mobile-tab"><span class="ico">🎁</span><span>伴手禮</span></a>
     <a href="#coupons" class="mobile-tab"><span class="ico">🏷️</span><span>優惠券</span></a>
-    <a href="#budget" class="mobile-tab"><span class="ico">💰</span><span>預算</span></a>
+    <button id="mobile-open-drawer-btn" type="button" class="mobile-tab mobile-tab-btn"><span class="ico">☰</span><span>全目錄</span></button>
   </div>
 
   <!-- Hero 主視覺 -->
@@ -129,6 +130,17 @@
       </div>
     </div>
   </header>
+
+  <!-- 全站 10 大分類一覽・快速直達面板 -->
+  <section id="quick-hub" class="quick-hub-strip" aria-label="全站分類一覽">
+    <div class="container">
+      <div class="quick-hub-header">
+        <strong>🧭 全站分類一覽（點選立即跳轉，免一直滑動找項目）</strong>
+        <span>隨時點右上或右下「☰ 全目錄」也能快速切換各區</span>
+      </div>
+      <div id="quick-hub-grid" class="quick-hub-grid"></div>
+    </div>
+  </section>
 
   <!-- 2026 冬季限定活動特輯 -->
   <section id="festivals" class="section">
@@ -612,6 +624,21 @@
       <p style="margin-top:0.35rem;">⚠️ 提醒：出發前請再次於各設施官網（GUNDAM BASE 整理券、teamLab 門票、橫濱紅磚聖誕市集預售票、輕井澤高原教會事前登錄、GALA 雪場即時雪況）確認最新公告；12/23 成田 T1 須於托運行李前先完成 2026/11/1 免稅海關確認。</p>
     </div>
   </footer>
+
+  <!-- 全站分類總目錄 Modal / 手機抽屜 -->
+  <div id="nav-drawer-modal" class="modal nav-drawer-modal" role="dialog" aria-modal="true" aria-label="全站分類快速導覽">
+    <div class="modal-inner nav-drawer-inner">
+      <div class="modal-bar">
+        <strong>🧭 全站分類總覽（點選立即跳轉）</strong>
+        <button id="nav-drawer-close" class="btn btn-sm btn-outline" type="button">✕ 關閉</button>
+      </div>
+      <div id="nav-drawer-grid" class="nav-drawer-grid"></div>
+      <div class="nav-drawer-footer">
+        <a href="#top" class="btn btn-sm btn-outline nav-jump-link">⬆️ 回到頂部</a>
+        <a href="2026_tokyo_yuzawa_trip.kml" download class="btn btn-sm btn-primary">📥 下載 Google 地圖 KML</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Lightbox Modal for Full Map / Photos -->
   <div id="lightbox-modal" class="modal" role="dialog" aria-modal="true" aria-label="圖片放大檢視">

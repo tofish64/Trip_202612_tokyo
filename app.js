@@ -1225,11 +1225,120 @@
   }
 
   // --------------------------------------------------------------------------
+  // Unified Category Directory Hub & Quick-Jump Drawer
+  // --------------------------------------------------------------------------
+  const NAV_SECTIONS = [
+    { id: "festivals", ico: "🎄", title: "冬季限定活動", sub: "羽子板市・聖誕市集・煙火" },
+    { id: "map-section", ico: "🗺️", title: "互動地圖＆匯出", sub: "標記地圖・KML・Full Map" },
+    { id: "ski-jr", ico: "🏂", title: "JR周遊券＆滑雪", sub: "3日券回本・4層雪況・首班車" },
+    { id: "itinerary", ico: "📅", title: "7 天詳細行程", sub: "每日動線・A/B分隊・雨備" },
+    { id: "food-guide", ico: "🍽️", title: "嚴選必吃美食", sub: "鰻魚飯5店・4.0★+/300+評" },
+    { id: "budget", ico: "💰", title: "三級預算＆分帳", sub: "貴婦/平民/經濟・三家庭拆帳" },
+    { id: "tax-free", ico: "🧾", title: "2026 退稅新制", sub: "11/1 先付後退・成田T1流程" },
+    { id: "coupons", ico: "🏷️", title: "外國人優惠券", sub: "18大藥妝/電器/商場/機場券" },
+    { id: "souvenirs", ico: "🎁", title: "必買伴手禮", sub: "20款售價入數・機場可買・海關" },
+    { id: "checklist", ico: "🧳", title: "行前檢查清單", sub: "滑雪裝備・保險・Suica/PayPay" },
+  ];
+
+  function initQuickNavigation() {
+    const hubGrid = document.getElementById("quick-hub-grid");
+    const drawerModal = document.getElementById("nav-drawer-modal");
+    const drawerGrid = document.getElementById("nav-drawer-grid");
+    const openBtns = [
+      document.getElementById("open-nav-drawer-btn"),
+      document.getElementById("mobile-open-drawer-btn"),
+    ].filter(Boolean);
+    const closeBtn = document.getElementById("nav-drawer-close");
+
+    if (hubGrid) {
+      hubGrid.innerHTML = NAV_SECTIONS.map(
+        (s) => `
+        <a href="#${s.id}" class="quick-hub-card">
+          <span class="quick-hub-ico">${s.ico}</span>
+          <div>
+            <div class="quick-hub-title">${s.title}</div>
+            <div class="quick-hub-sub">${s.sub}</div>
+          </div>
+        </a>`
+      ).join("");
+    }
+
+    if (drawerGrid) {
+      drawerGrid.innerHTML = NAV_SECTIONS.map(
+        (s) => `
+        <a href="#${s.id}" class="nav-drawer-card nav-jump-link" data-section="${s.id}">
+          <div class="nav-drawer-card-head">
+            <span style="font-size:1.3rem;line-height:1;">${s.ico}</span>
+            <span class="nav-drawer-now" style="display:none;">目前位置</span>
+          </div>
+          <div class="quick-hub-title">${s.title}</div>
+          <div class="quick-hub-sub">${s.sub}</div>
+        </a>`
+      ).join("");
+    }
+
+    const closeDrawer = () => {
+      if (drawerModal) drawerModal.classList.remove("open");
+    };
+    const openDrawer = () => {
+      if (drawerModal) drawerModal.classList.add("open");
+    };
+
+    openBtns.forEach((btn) => btn.addEventListener("click", openDrawer));
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    if (drawerModal) {
+      drawerModal.addEventListener("click", (e) => {
+        if (e.target === drawerModal) closeDrawer();
+      });
+      drawerModal.querySelectorAll(".nav-jump-link").forEach((a) => {
+        a.addEventListener("click", closeDrawer);
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+    });
+
+    // Active section indicator across top navbar & drawer
+    if (typeof IntersectionObserver !== "undefined") {
+      const setCurrentSection = (secId) => {
+        document.querySelectorAll(".nav-link").forEach((lnk) => {
+          lnk.classList.toggle("active", lnk.getAttribute("href") === `#${secId}`);
+        });
+        if (drawerGrid) {
+          drawerGrid.querySelectorAll(".nav-drawer-card").forEach((card) => {
+            const isCur = card.getAttribute("data-section") === secId;
+            card.classList.toggle("is-current", isCur);
+            const nowBadge = card.querySelector(".nav-drawer-now");
+            if (nowBadge) nowBadge.style.display = isCur ? "inline-block" : "none";
+          });
+        }
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setCurrentSection(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: "-25% 0px -65% 0px", threshold: 0 }
+      );
+
+      NAV_SECTIONS.forEach((s) => {
+        const el = document.getElementById(s.id);
+        if (el) observer.observe(el);
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
   // Boot
   // --------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", () => {
     initThemeAndSnow();
     initUtilities();
+    initQuickNavigation();
     renderFestivals();
     initMap();
     renderSkiPlans();
