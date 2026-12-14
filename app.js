@@ -21,6 +21,8 @@
   let activeChecklistTab = 0;
   let activeCouponFilter = "all"; // "all" | "trip" | "saved" | category
   let couponSearchQuery = "";
+  let activeSouvenirRecipient = "all"; // "all" | "male" | "female" | "dept" | "elder" | "cart"
+  let activeSouvenirLocation = "all";
 
   let mapInstance = null;
   let mapMarkersLayer = null;
@@ -29,6 +31,7 @@
   const CHECKLIST_STORAGE_KEY = "trip_202612_tokyo_checklist_v1";
   const THEME_STORAGE_KEY = "trip_202612_tokyo_theme_v1";
   const COUPON_STORAGE_KEY = "trip_202612_tokyo_saved_coupons_v1";
+  const SOUVENIR_CART_KEY = "trip_202612_tokyo_souvenir_cart_v1";
 
   // --------------------------------------------------------------------------
   // Theme & Snowfall
@@ -733,7 +736,12 @@
   function initBudgetInputs() {
     ["input-fx", "input-flight", "input-hotel"].forEach((id) => {
       const el = document.getElementById(id);
-      if (el) el.addEventListener("input", renderBudget);
+      if (el) {
+        el.addEventListener("input", () => {
+          renderBudget();
+          if (id === "input-fx") renderSouvenirs();
+        });
+      }
     });
   }
 
@@ -986,6 +994,237 @@
   }
 
   // --------------------------------------------------------------------------
+  // Souvenirs & Taiwan Customs Directory
+  // --------------------------------------------------------------------------
+  function loadSouvenirCart() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(SOUVENIR_CART_KEY) || "{}");
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveSouvenirCart(cart) {
+    localStorage.setItem(SOUVENIR_CART_KEY, JSON.stringify(cart));
+  }
+
+  function renderSouvenirs() {
+    const cartBar = document.getElementById("souvenir-cart-bar");
+    const recEl = document.getElementById("souvenir-recipient-filters");
+    const locEl = document.getElementById("souvenir-location-filters");
+    const gridEl = document.getElementById("souvenir-grid");
+    if (!cartBar || !recEl || !locEl || !gridEl || !Array.isArray(DATA.souvenirs)) return;
+
+    const cart = loadSouvenirCart();
+    const fxInput = document.getElementById("input-fx");
+    const fx = Math.max(0.05, parseFloat(fxInput ? fxInput.value : 0.215) || 0.215);
+
+    let totalBoxes = 0;
+    let totalJpy = 0;
+    let selectedKinds = 0;
+    DATA.souvenirs.forEach((s) => {
+      const qty = Math.max(0, parseInt(cart[s.id] || 0, 10));
+      if (qty > 0) {
+        selectedKinds++;
+        totalBoxes += qty;
+        totalJpy += qty * s.estJpy;
+      }
+    });
+    const totalTwd = Math.round(totalJpy * fx);
+
+    cartBar.innerHTML = `
+      <div style="font-size:0.88rem;">
+        🛒 <strong>伴手禮試算購物車：</strong>
+        已選 <strong>${selectedKinds}</strong> 款・共 <strong>${totalBoxes}</strong> 份/盒，預估約
+        <strong style="color:var(--accent-gold);">¥${totalJpy.toLocaleString()}</strong>
+        <span style="color:var(--text-secondary);">（約 NT$ ${totalTwd.toLocaleString()}）</span>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" id="view-cart-btn" class="btn btn-sm ${
+          activeSouvenirRecipient === "cart" ? "btn-gold" : "btn-outline"
+        }">🛒 只看已選清單 (${selectedKinds})</button>
+        ${
+          totalBoxes > 0
+            ? `<button type="button" id="clear-cart-btn" class="btn btn-sm btn-outline">🗑️ 清空試算</button>`
+            : ""
+        }
+      </div>
+    `;
+
+    const viewCartBtn = document.getElementById("view-cart-btn");
+    if (viewCartBtn) {
+      viewCartBtn.addEventListener("click", () => {
+        activeSouvenirRecipient = activeSouvenirRecipient === "cart" ? "all" : "cart";
+        renderSouvenirs();
+      });
+    }
+    const clearCartBtn = document.getElementById("clear-cart-btn");
+    if (clearCartBtn) {
+      clearCartBtn.addEventListener("click", () => {
+        localStorage.removeItem(SOUVENIR_CART_KEY);
+        if (activeSouvenirRecipient === "cart") activeSouvenirRecipient = "all";
+        renderSouvenirs();
+      });
+    }
+
+    const recOptions = [
+      { id: "all", label: `🎁 全部伴手禮 (${DATA.souvenirs.length})` },
+      { id: "male", label: "👔 男同事單人 (30歲)" },
+      { id: "female", label: "👩 女同事單人 (30歲)" },
+      { id: "dept", label: "🏢 部門大盒分送" },
+      { id: "elder", label: "👴 長輩體面首選" },
+    ];
+
+    recEl.innerHTML =
+      `<span style="font-size:0.8rem;color:var(--text-muted);align-self:center;font-weight:700;">送禮對象：</span>` +
+      recOptions
+        .map(
+          (r) =>
+            `<button type="button" class="pill-btn ${
+              activeSouvenirRecipient === r.id ? "active" : ""
+            }" data-rec="${r.id}">${r.label}</button>`
+        )
+        .join("");
+
+    recEl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSouvenirRecipient = btn.getAttribute("data-rec");
+        renderSouvenirs();
+      });
+    });
+
+    const locOptions = [
+      { id: "all", label: "📍 全部購買地點" },
+      { id: "airport_yes", label: "🟢 成田 T1 買得到 (7)" },
+      { id: "airport_no", label: "🔴 機場買不到・必當地買 (10)" },
+      { id: "yuzawa", label: "🏂 越後湯澤 CoCoLo" },
+      { id: "karuizawa", label: "🌲 輕井澤" },
+      { id: "asakusa_skytree", label: "🏮 淺草＆晴空塔" },
+      { id: "tokyo_dept", label: "🗼 東京駅/百貨" },
+      { id: "yokohama", label: "⚓ 橫濱" },
+      { id: "narita", label: "✈️ 成田T1專櫃" },
+    ];
+
+    locEl.innerHTML =
+      `<span style="font-size:0.8rem;color:var(--text-muted);align-self:center;font-weight:700;">購買地點：</span>` +
+      locOptions
+        .map(
+          (l) =>
+            `<button type="button" class="pill-btn ${
+              activeSouvenirLocation === l.id ? "active" : ""
+            }" data-loc="${l.id}">${l.label}</button>`
+        )
+        .join("");
+
+    locEl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSouvenirLocation = btn.getAttribute("data-loc");
+        renderSouvenirs();
+      });
+    });
+
+    const recLabels = {
+      male: "👔 男同事",
+      female: "👩 女同事",
+      dept: "🏢 部門分送",
+      elder: "👴 長輩",
+    };
+
+    const filtered = DATA.souvenirs.filter((s) => {
+      const qty = Math.max(0, parseInt(cart[s.id] || 0, 10));
+      if (activeSouvenirRecipient === "cart") {
+        if (qty <= 0) return false;
+      } else if (
+        activeSouvenirRecipient !== "all" &&
+        !s.recipients.includes(activeSouvenirRecipient)
+      ) {
+        return false;
+      }
+      if (activeSouvenirLocation === "airport_yes") {
+        if (s.airportStatus !== "yes") return false;
+      } else if (activeSouvenirLocation === "airport_no") {
+        if (s.airportStatus !== "no") return false;
+      } else if (activeSouvenirLocation !== "all" && s.location !== activeSouvenirLocation) {
+        return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      gridEl.innerHTML = `
+        <div class="coupon-empty">
+          ${
+            activeSouvenirRecipient === "cart"
+              ? "目前試算購物車是空的！請切換到「🎁 全部伴手禮」並按卡片右下角「＋」加入預計購買盒數。"
+              : "此組合篩選下暫無項目，請點選「📍 全部購買地點」或「🎁 全部伴手禮」查看。"
+          }
+        </div>`;
+      return;
+    }
+
+    gridEl.innerHTML = filtered
+      .map((s) => {
+        const qty = Math.max(0, parseInt(cart[s.id] || 0, 10));
+        const recPills = s.recipients
+          .map((r) => `<span class="tag">${recLabels[r] || r}</span>`)
+          .join("");
+        const customsCls =
+          s.customsLevel === "caution"
+            ? "customs-pill-caution"
+            : s.customsLevel === "airport"
+            ? "customs-pill-airport"
+            : "customs-pill-safe";
+
+        return `
+        <article class="souvenir-card ${qty > 0 ? "in-cart" : ""}">
+          <div class="tag-row">
+            <span class="tag tag-verified">${s.type === "喝" ? "☕ 特色好喝" : "🍪 特色好吃"}</span>
+            <span class="tag tag-team">${s.locationLabel}</span>
+            ${recPills}
+          </div>
+          <h3 class="coupon-title">${s.name}</h3>
+          <div class="tag-row">
+            <span class="souvenir-price-pill">💴 ${s.priceHighlight}</span>
+            <span class="airport-badge airport-${s.airportStatus || "maybe"}">${s.airportNote || ""}</span>
+          </div>
+          <div class="coupon-meta-list">
+            <div class="coupon-meta-item"><strong>📦 價格與入數：</strong><span>${s.specs}</span></div>
+            <div class="coupon-meta-item"><strong>📅 購買時機：</strong><span>${s.buyDay}</span></div>
+            <div class="coupon-meta-item"><strong>⏳ 保存期限：</strong><span>${s.shelfLife}</span></div>
+          </div>
+          <p style="font-size:0.82rem;color:var(--text-secondary);">💡 ${s.whyPick}</p>
+          <div class="customs-pill ${customsCls}">${s.customsNote}</div>
+          <div class="souvenir-footer">
+            <span style="font-size:0.78rem;color:var(--text-muted);">試算單價約 ¥${s.estJpy.toLocaleString()}</span>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" data-id="${s.id}" data-delta="-1" aria-label="減少數量">－</button>
+              <span class="qty-val">${qty} 份</span>
+              <button type="button" class="qty-btn" data-id="${s.id}" data-delta="1" aria-label="增加數量">＋</button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    gridEl.querySelectorAll(".qty-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-id");
+        const delta = parseInt(btn.getAttribute("data-delta"), 10);
+        const curCart = loadSouvenirCart();
+        const nextQty = Math.max(0, (parseInt(curCart[id] || 0, 10) || 0) + delta);
+        if (nextQty === 0) {
+          delete curCart[id];
+        } else {
+          curCart[id] = nextQty;
+        }
+        saveSouvenirCart(curCart);
+        renderSouvenirs();
+      });
+    });
+  }
+
+  // --------------------------------------------------------------------------
   // Boot
   // --------------------------------------------------------------------------
   document.addEventListener("DOMContentLoaded", () => {
@@ -1001,6 +1240,7 @@
     renderBudget();
     initCouponSearch();
     renderCoupons();
+    renderSouvenirs();
     renderChecklist();
   });
 })();
