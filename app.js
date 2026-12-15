@@ -33,6 +33,81 @@
   const COUPON_STORAGE_KEY = "trip_202612_tokyo_saved_coupons_v1";
   const SOUVENIR_CART_KEY = "trip_202612_tokyo_souvenir_cart_v1";
 
+  const LIFF_ID = "2013202637-aH2Ued7B";
+  const LIFF_URL = "https://liff.line.me/2013202637-aH2Ued7B";
+  let liffReady = false;
+  let isLineClient = false;
+
+  // --------------------------------------------------------------------------
+  // LINE LIFF Integration (Seamless in LINE + Regular Browsers)
+  // --------------------------------------------------------------------------
+  async function initLineLiff() {
+    if (typeof window.liff === "undefined") return;
+    try {
+      await window.liff.init({ liffId: LIFF_ID });
+      liffReady = true;
+      isLineClient = Boolean(window.liff.isInClient());
+      if (isLineClient) {
+        setupLineClientHelpers();
+      }
+    } catch (err) {
+      console.warn("LIFF init skipped/fallback (normal browser or offline):", err);
+    }
+  }
+
+  function setupLineClientHelpers() {
+    const extBtn = document.getElementById("open-external-browser-btn");
+    if (extBtn) {
+      extBtn.style.display = "inline-flex";
+      extBtn.addEventListener("click", () => {
+        window.liff.openWindow({ url: window.location.href, external: true });
+      });
+    }
+
+    // Intercept downloads (.kml / Full Map .png) and external target="_blank" links
+    // so LINE's WebView opens native Google Maps / Safari / Chrome instead of getting stuck
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("#") || href.startsWith("javascript:")) return;
+
+      const isDownload = link.hasAttribute("download");
+      const isExternal = link.getAttribute("target") === "_blank" && /^https?:\/\//i.test(href);
+      if (isDownload || isExternal) {
+        e.preventDefault();
+        try {
+          const absUrl = new URL(href, window.location.href).href;
+          window.liff.openWindow({ url: absUrl, external: true });
+        } catch {
+          window.open(href, "_blank", "noopener");
+        }
+      }
+    });
+  }
+
+  async function shareTextToLine(text) {
+    if (
+      liffReady &&
+      typeof window.liff !== "undefined" &&
+      window.liff.isApiAvailable("shareTargetPicker") &&
+      window.liff.isLoggedIn()
+    ) {
+      try {
+        const res = await window.liff.shareTargetPicker([{ type: "text", text }]);
+        if (res) return;
+      } catch (err) {
+        console.warn("shareTargetPicker fallback:", err);
+      }
+    }
+    const shareUrl = `https://line.me/R/share?text=${encodeURIComponent(text)}`;
+    if (liffReady && isLineClient && typeof window.liff !== "undefined") {
+      window.liff.openWindow({ url: shareUrl, external: true });
+    } else {
+      window.open(shareUrl, "_blank", "noopener");
+    }
+  }
+
   // --------------------------------------------------------------------------
   // Theme & Snowfall
   // --------------------------------------------------------------------------
@@ -537,8 +612,9 @@
                 <h3 style="font-size:1.35rem;margin-bottom:0.35rem;">${day.title}</h3>
                 <p style="font-size:0.9rem;color:var(--text-secondary);">🚆 <strong>最佳化動線：</strong>${day.optimizedRoute}</p>
               </div>
-              <div style="text-align:right;">
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.45rem;">
                 <span class="tag tag-verified">${day.transportPassBadge}</span>
+                <button type="button" class="btn btn-sm btn-line share-day-line-btn" data-day-id="${day.id}">📤 傳本日行程到 LINE</button>
               </div>
             </div>
             <div class="rain-box">
@@ -557,6 +633,25 @@
       btn.addEventListener("click", () => {
         activeTeam = btn.getAttribute("data-team");
         renderItinerary();
+      });
+    });
+
+    container.querySelectorAll(".share-day-line-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const did = btn.getAttribute("data-day-id");
+        const dayObj = DATA.days.find((d) => d.id === did);
+        if (!dayObj) return;
+        const stops = dayObj.items
+          .slice(0, 6)
+          .map((it) => `• ${it.timeSlot} ${it.name}`)
+          .join("\n");
+        const msg =
+          `❄️【${dayObj.dateFull}】\n${dayObj.title}\n\n` +
+          `🚆 動線：${dayObj.optimizedRoute}\n\n` +
+          `📍 重點行程：\n${stops}\n\n` +
+          `☔ 雨備/無雪：${dayObj.rainPlan}\n\n` +
+          `🔗 完整攻略：${LIFF_URL}`;
+        shareTextToLine(msg);
       });
     });
   }
@@ -1046,7 +1141,8 @@
         }">🛒 只看已選清單 (${selectedKinds})</button>
         ${
           totalBoxes > 0
-            ? `<button type="button" id="clear-cart-btn" class="btn btn-sm btn-outline">🗑️ 清空試算</button>`
+            ? `<button type="button" id="share-cart-line-btn" class="btn btn-sm btn-line">📤 傳採購清單到 LINE</button>
+               <button type="button" id="clear-cart-btn" class="btn btn-sm btn-outline">🗑️ 清空試算</button>`
             : ""
         }
       </div>
@@ -1057,6 +1153,25 @@
       viewCartBtn.addEventListener("click", () => {
         activeSouvenirRecipient = activeSouvenirRecipient === "cart" ? "all" : "cart";
         renderSouvenirs();
+      });
+    }
+    const shareCartBtn = document.getElementById("share-cart-line-btn");
+    if (shareCartBtn) {
+      shareCartBtn.addEventListener("click", () => {
+        const lines = [];
+        DATA.souvenirs.forEach((s) => {
+          const q = Math.max(0, parseInt(cart[s.id] || 0, 10));
+          if (q > 0) {
+            lines.push(`• ${s.name} × ${q} 份（約 ¥${(q * s.estJpy).toLocaleString()}｜${s.locationLabel}）`);
+          }
+        });
+        const msg =
+          `🎁【2026東京湯澤・伴手禮採購清單】\n` +
+          lines.join("\n") +
+          `\n\n💰 共 ${totalBoxes} 份｜預估約 ¥${totalJpy.toLocaleString()}（約 NT$ ${totalTwd.toLocaleString()}）\n` +
+          `🚨 提醒：肉類/泡麵肉塊/肉包/水果/加熱菸禁帶；白米≤1kg、成人酒≤1.5L、果醬必託運。\n` +
+          `🔗 開啟清單：${LIFF_URL}`;
+        shareTextToLine(msg);
       });
     }
     const clearCartBtn = document.getElementById("clear-cart-btn");
@@ -1332,6 +1447,33 @@
     }
   }
 
+  function initLineShareButtons() {
+    const shareAddrBtn = document.getElementById("share-address-line-btn");
+    if (shareAddrBtn) {
+      shareAddrBtn.addEventListener("click", () => {
+        const msg =
+          `🛏️【2026東京6晚民宿地址】\n` +
+          `〒130-0003 東京都墨田区横川4-9-14\n` +
+          `🚇 押上駅步行 5–7 分（京成Access直達成田T1）／JR錦糸町駅步行 10–12 分\n` +
+          `📍 Google Maps：https://www.google.com/maps/search/?api=1&query=35.70488,139.81478\n` +
+          `🔗 完整旅遊攻略：${LIFF_URL}`;
+        shareTextToLine(msg);
+      });
+    }
+
+    const shareAppBtn = document.getElementById("share-app-line-btn");
+    if (shareAppBtn) {
+      shareAppBtn.addEventListener("click", () => {
+        const msg =
+          `❄️【2026東京暨湯澤滑雪之旅 7天6夜攻略 App】\n` +
+          `📅 2026/12/17(四) ~ 12/23(三)｜5大1小專屬\n` +
+          `含每日動線、互動地圖、滑雪決策樹、2026退稅新制、18大外國人優惠券與20款伴手禮！\n` +
+          `👉 直接點開使用：${LIFF_URL}`;
+        shareTextToLine(msg);
+      });
+    }
+  }
+
   // --------------------------------------------------------------------------
   // Boot
   // --------------------------------------------------------------------------
@@ -1339,6 +1481,8 @@
     initThemeAndSnow();
     initUtilities();
     initQuickNavigation();
+    initLineShareButtons();
+    initLineLiff();
     renderFestivals();
     initMap();
     renderSkiPlans();

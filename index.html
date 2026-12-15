@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070d1b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="東京湯澤2026" />
   <title>2026東京暨湯澤滑雪之旅 | 7天6夜客製化攻略＆我的地圖</title>
   <meta name="description" content="2026/12/17~12/23 東京、越後湯澤滑雪、輕井澤與橫濱聖誕市集 7天6夜客製化旅遊網頁，含互動地圖、KML匯出、Full Map動線圖與三等級預算分帳。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -117,7 +120,10 @@
             <li><strong>交通雙核心</strong>：步行 5–7 分至 <strong>押上駅</strong>（京成 Access 直達成田 T1 約 55 分）；步行 10–12 分至 <strong>JR 錦糸町駅</strong>（直通東京/橫濱）。</li>
             <li><strong>生活機能</strong>：押上大型超市 <code>LIFE</code> 營業至 24:00，消夜燒肉/拉麵林立。</li>
           </ul>
-          <button id="copy-address-btn" class="copy-pill" type="button">📋 複製民宿日文地址</button>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            <button id="copy-address-btn" class="copy-pill" type="button">📋 複製民宿日文地址</button>
+            <button id="share-address-line-btn" class="copy-pill copy-pill-line" type="button">📤 傳民宿地址到 LINE</button>
+          </div>
         </div>
         <div class="glass-box">
           <h3>🏂 滑雪預約 ＆ 自備對照</h3>
@@ -635,6 +641,8 @@
       <div id="nav-drawer-grid" class="nav-drawer-grid"></div>
       <div class="nav-drawer-footer">
         <a href="#top" class="btn btn-sm btn-outline nav-jump-link">⬆️ 回到頂部</a>
+        <button id="share-app-line-btn" class="btn btn-sm btn-line" type="button">📤 分享攻略到 LINE</button>
+        <button id="open-external-browser-btn" class="btn btn-sm btn-outline" type="button" style="display:none;">🌐 用外部瀏覽器開啟</button>
         <a href="2026_tokyo_yuzawa_trip.kml" download class="btn btn-sm btn-primary">📥 下載 Google 地圖 KML</a>
       </div>
     </div>
@@ -656,6 +664,7 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

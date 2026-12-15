@@ -515,6 +515,19 @@ body.snow-off #snow-canvas {
   border-color: var(--accent-ice);
 }
 
+.btn-line {
+  background: #06c755;
+  border-color: #06c755;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(6, 199, 85, 0.28);
+}
+
+.btn-line:hover {
+  background: #05b34c;
+  border-color: #05b34c;
+  color: #ffffff;
+}
+
 .btn-sm {
   padding: 0.4rem 0.75rem;
   font-size: 0.8rem;
@@ -687,6 +700,17 @@ body.snow-off #snow-canvas {
   border: 1px solid rgba(56, 189, 248, 0.45);
   background: rgba(56, 189, 248, 0.14);
   color: #e0f2fe;
+}
+
+.copy-pill-line {
+  border-color: rgba(6, 199, 85, 0.55);
+  background: rgba(6, 199, 85, 0.18);
+  color: #86efac;
+  font-weight: 700;
+}
+
+.copy-pill-line:hover {
+  background: rgba(6, 199, 85, 0.3);
 }
 
 /* Sections */
