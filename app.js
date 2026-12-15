@@ -37,6 +37,73 @@
   const LIFF_URL = "https://liff.line.me/2013202637-aH2Ued7B";
   let liffReady = false;
   let isLineClient = false;
+  let initialDeepLinkTarget = "";
+
+  // Extract section ID from #hash, ?go=section, or LINE ?liff.state=...
+  function extractTargetSectionId() {
+    const validIds = new Set([
+      "festivals",
+      "map-section",
+      "ski-jr",
+      "itinerary",
+      "food-guide",
+      "budget",
+      "tax-free",
+      "coupons",
+      "souvenirs",
+      "checklist",
+    ]);
+
+    const rawHash = (window.location.hash || "").replace(/^#\/?/, "").trim();
+    if (validIds.has(rawHash)) return rawHash;
+
+    const params = new URLSearchParams(window.location.search || "");
+    const goParam = (params.get("go") || "").trim();
+    if (validIds.has(goParam)) return goParam;
+
+    let stateRaw = params.get("liff.state") || "";
+    if (stateRaw) {
+      try {
+        stateRaw = decodeURIComponent(stateRaw);
+      } catch {
+        // keep as-is
+      }
+      const hashMatch = stateRaw.match(/#\/?([a-z0-9\-]+)/i);
+      if (hashMatch && validIds.has(hashMatch[1])) return hashMatch[1];
+
+      const goMatch = stateRaw.match(/[?&]go=([a-z0-9\-]+)/i);
+      if (goMatch && validIds.has(goMatch[1])) return goMatch[1];
+
+      const pathClean = stateRaw.replace(/^\/+/, "").split(/[?#]/)[0];
+      if (validIds.has(pathClean)) return pathClean;
+    }
+
+    return "";
+  }
+
+  function scrollToTargetSection(targetId) {
+    const id = targetId || extractTargetSectionId() || initialDeepLinkTarget;
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    const doScroll = (behavior) => {
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72);
+      window.scrollTo({ top, behavior });
+    };
+
+    requestAnimationFrame(() => doScroll("auto"));
+    setTimeout(() => {
+      doScroll("auto");
+      if (id === "map-section" && mapInstance) {
+        mapInstance.invalidateSize();
+      }
+    }, 350);
+    setTimeout(() => doScroll("auto"), 900);
+  }
+
+  // Capture deep-link target immediately before liff.init() mutates URL
+  initialDeepLinkTarget = extractTargetSectionId();
 
   // --------------------------------------------------------------------------
   // LINE LIFF Integration (Seamless in LINE + Regular Browsers)
@@ -49,6 +116,12 @@
       isLineClient = Boolean(window.liff.isInClient());
       if (isLineClient) {
         setupLineClientHelpers();
+      }
+      // After liff.init() restores liff.state to hash/query via replaceState,
+      // browsers do NOT auto-scroll — trigger explicit scroll now!
+      const restoredTarget = extractTargetSectionId() || initialDeepLinkTarget;
+      if (restoredTarget) {
+        scrollToTargetSection(restoredTarget);
       }
     } catch (err) {
       console.warn("LIFF init skipped/fallback (normal browser or offline):", err);
@@ -1482,7 +1555,6 @@
     initUtilities();
     initQuickNavigation();
     initLineShareButtons();
-    initLineLiff();
     renderFestivals();
     initMap();
     renderSkiPlans();
@@ -1495,5 +1567,9 @@
     renderCoupons();
     renderSouvenirs();
     renderChecklist();
+    if (initialDeepLinkTarget) {
+      scrollToTargetSection(initialDeepLinkTarget);
+    }
+    initLineLiff();
   });
 })();
