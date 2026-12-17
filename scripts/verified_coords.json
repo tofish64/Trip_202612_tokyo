@@ -1,0 +1,429 @@
+{
+  "minshuku_yokokawa": {
+    "name": "墨田橫川民宿 (橫川4-9-14)",
+    "lat": 35.70535,
+    "lng": 139.81525,
+    "source": "fallback",
+    "display": ""
+  },
+  "narita_t1": {
+    "name": "成田國際機場 第1航廈",
+    "lat": 35.76472,
+    "lng": 140.38639,
+    "source": "fallback",
+    "display": ""
+  },
+  "oshiage_station": {
+    "name": "押上駅 (晴空塔前)",
+    "lat": 35.71126,
+    "lng": 139.81345,
+    "source": "nominatim",
+    "display": "押上駅(改札外), 押上一丁目, 押上, 墨田区, 東京都, 131-0045, 日本"
+  },
+  "kinshicho_station": {
+    "name": "JR 錦糸町駅",
+    "lat": 35.69631,
+    "lng": 139.81504,
+    "source": "nominatim",
+    "display": "錦糸町, 四ツ目通り, 江東橋四丁目, 江東橋, 墨田区, 東京都, 130-0022, 日本"
+  },
+  "tokyo_station": {
+    "name": "JR 東京駅",
+    "lat": 35.67998,
+    "lng": 139.76779,
+    "source": "nominatim",
+    "display": "東京駅;八重洲南口, 丸の内一丁目, 丸の内, 千代田区, 東京都, 100-0005, 日本"
+  },
+  "asakusa_pier": {
+    "name": "淺草水上巴士乘船處 (吾妻橋)",
+    "lat": 35.71042,
+    "lng": 139.79812,
+    "source": "fallback",
+    "display": ""
+  },
+  "echigo_yuzawa_station": {
+    "name": "JR 越後湯澤駅",
+    "lat": 36.93588,
+    "lng": 138.80942,
+    "source": "nominatim",
+    "display": "越後湯沢, 湯沢温泉線, 瀧沢, 湯沢, 湯沢町, 南魚沼郡, 新潟県, 949-6199, 日本"
+  },
+  "gala_yuzawa_station": {
+    "name": "GALA 湯澤駅 / GALA湯澤滑雪場",
+    "lat": 36.95025,
+    "lng": 138.79955,
+    "source": "nominatim",
+    "display": "ガーラ湯沢, 湯沢温泉線, 湯沢, 湯沢町, 南魚沼郡, 新潟県, 949-6101, 日本"
+  },
+  "karuizawa_station": {
+    "name": "JR 輕井澤駅",
+    "lat": 36.34314,
+    "lng": 138.63686,
+    "source": "nominatim",
+    "display": "軽井沢駅, 国道18号, 軽井沢東, 軽井沢町, 北佐久郡, 長野県, 389-0104, 日本"
+  },
+  "tokyo_teleport_station": {
+    "name": "臨海線 東京電訊駅",
+    "lat": 35.62709,
+    "lng": 139.77979,
+    "source": "nominatim",
+    "display": "東京テレポート駅, テレポートブリッジ, 青海四丁目, 青海, 江東区, 東京都, 135-0091, 日本"
+  },
+  "shibuya_station": {
+    "name": "JR 澀谷駅",
+    "lat": 35.65959,
+    "lng": 139.70078,
+    "source": "nominatim",
+    "display": "渋谷駅, B1F, 渋谷二丁目, 渋谷, 渋谷区, 東京都, 150-0002, 日本"
+  },
+  "sakuragicho_station": {
+    "name": "JR 櫻木町駅",
+    "lat": 35.45099,
+    "lng": 139.63102,
+    "source": "nominatim",
+    "display": "桜木町, JR桜木町駅前広場, 桜木町一丁目, 真砂町, 中区, 横浜市, 神奈川県, 231-0017, 日本"
+  },
+  "yokohama_station": {
+    "name": "JR 橫濱駅",
+    "lat": 35.46601,
+    "lng": 139.62264,
+    "source": "nominatim",
+    "display": "横浜駅, 西区, 横浜市, 神奈川県, 220-0011, 日本"
+  },
+  "life_oshiage": {
+    "name": "LIFE セントラルスクエア押上駅前店",
+    "lat": 35.71005,
+    "lng": 139.81475,
+    "source": "fallback",
+    "display": ""
+  },
+  "skytree_town": {
+    "name": "東京晴空塔城 Solamachi",
+    "lat": 35.71005,
+    "lng": 139.81071,
+    "source": "nominatim",
+    "display": "東京スカイツリー, 2, 押上一丁目, 押上, 墨田区, 東京都, 131-0045, 日本"
+  },
+  "yakiniku_kokokara": {
+    "name": "焼肉ここから 錦糸町本店",
+    "lat": 35.69462,
+    "lng": 139.81302,
+    "source": "fallback",
+    "display": ""
+  },
+  "somen_kinshicho": {
+    "name": "双麺 錦糸町本店",
+    "lat": 35.69792,
+    "lng": 139.81242,
+    "source": "fallback",
+    "display": ""
+  },
+  "mengyo_kinshicho": {
+    "name": "真鯛らーめん 麺魚 錦糸町本店",
+    "lat": 35.69445,
+    "lng": 139.81398,
+    "source": "fallback",
+    "display": ""
+  },
+  "sensoji": {
+    "name": "淺草寺 (羽子板市)",
+    "lat": 35.71476,
+    "lng": 139.79665,
+    "source": "fallback",
+    "display": ""
+  },
+  "asakusa_imahan": {
+    "name": "浅草今半 国際通り本店",
+    "lat": 35.71352,
+    "lng": 139.79162,
+    "source": "fallback",
+    "display": ""
+  },
+  "tonkatsu_juroku": {
+    "name": "とんかつ じゅうろく",
+    "lat": 35.71845,
+    "lng": 139.79592,
+    "source": "fallback",
+    "display": ""
+  },
+  "azabudai_teamlab": {
+    "name": "麻布台之丘 teamLab Borderless & 聖誕市集",
+    "lat": 35.66147,
+    "lng": 139.74083,
+    "source": "nominatim",
+    "display": "麻布台ヒルズ, 麻布台, 港区, 東京都, 106-0041, 日本"
+  },
+  "roppongi_keyakizaka": {
+    "name": "六本木之丘 櫸坂通點燈",
+    "lat": 35.6602,
+    "lng": 139.72983,
+    "source": "nominatim",
+    "display": "六本木ヒルズ, 六本木, 港区, 東京都, 106-0032, 日本"
+  },
+  "iruca_tokyo": {
+    "name": "入鹿 TOKYO 六本木",
+    "lat": 35.66418,
+    "lng": 139.73082,
+    "source": "fallback",
+    "display": ""
+  },
+  "shiba_park_xmas": {
+    "name": "東京聖誕市集 2026 芝公園會場",
+    "lat": 35.65395,
+    "lng": 139.74753,
+    "source": "nominatim",
+    "display": "芝公園, 港区, 東京都, 日本"
+  },
+  "marunouchi_nakadori": {
+    "name": "丸之內仲通香檳金點燈",
+    "lat": 35.67517,
+    "lng": 139.76124,
+    "source": "nominatim",
+    "display": "丸の内仲通り, 有楽町一丁目, 有楽町, 千代田区, 東京都, 100-0006, 日本"
+  },
+  "komagata_maekawa": {
+    "name": "駒形前川 淺草本店",
+    "lat": 35.70825,
+    "lng": 139.79595,
+    "source": "fallback",
+    "display": ""
+  },
+  "hitsumabushi_bincho": {
+    "name": "ひつまぶし名古屋備長 晴空塔 6F",
+    "lat": 35.71002,
+    "lng": 139.81227,
+    "source": "nominatim",
+    "display": "ポケモンセンター, 2, ソラマチ, 押上一丁目, 押上, 墨田区, 東京都, 131-0045, 日本"
+  },
+  "unagi_irokawa": {
+    "name": "雷門 うなぎ 色川",
+    "lat": 35.70978,
+    "lng": 139.79662,
+    "source": "fallback",
+    "display": ""
+  },
+  "obana_minamisenju": {
+    "name": "尾花 (南千住)",
+    "lat": 35.73135,
+    "lng": 139.79955,
+    "source": "fallback",
+    "display": ""
+  },
+  "divercity_gundam": {
+    "name": "DiverCity Tokyo Plaza / GUNDAM BASE TOKYO",
+    "lat": 35.62481,
+    "lng": 139.77441,
+    "source": "nominatim",
+    "display": "Zepp ダイバーシティ東京, 10, 青海四丁目, 青海, 江東区, 東京都, 135-0064, 日本"
+  },
+  "toyosu_senkyakubanrai": {
+    "name": "豐洲 千客萬來 & 相馬水產",
+    "lat": 35.64485,
+    "lng": 139.78675,
+    "source": "fallback",
+    "display": ""
+  },
+  "toyosu_xmas": {
+    "name": "東京聖誕市集 2026 新豐洲會場",
+    "lat": 35.64852,
+    "lng": 139.78961,
+    "source": "nominatim",
+    "display": "新豊洲駅;1A出入口, 豊洲六丁目, 豊洲, 江東区, 東京都, 135-0061, 日本"
+  },
+  "aqua_city_kuaaina": {
+    "name": "Aqua City 台場 / KUA`AINA",
+    "lat": 35.62776,
+    "lng": 139.7735,
+    "source": "nominatim",
+    "display": "アクアシティお台場, 1, 台場一丁目, 台場, 港区, 東京都, 135-0091, 日本"
+  },
+  "odaiba_seaside_park": {
+    "name": "台場海濱公園 (19:00 音樂煙火)",
+    "lat": 35.63108,
+    "lng": 139.77735,
+    "source": "nominatim",
+    "display": "お台場海浜公園, 港区, 東京都, 日本"
+  },
+  "ski_select_yuzawa": {
+    "name": "雪物嚴選 越後湯澤店",
+    "lat": 36.93585,
+    "lng": 138.80875,
+    "source": "fallback",
+    "display": ""
+  },
+  "gala_yuzawa_ski": {
+    "name": "GALA 湯澤滑雪場",
+    "lat": 36.95085,
+    "lng": 138.79971,
+    "source": "fallback",
+    "display": ""
+  },
+  "kagura_mitsumata": {
+    "name": "神樂滑雪場 三俁纜車站",
+    "lat": 36.88565,
+    "lng": 138.77315,
+    "source": "fallback",
+    "display": ""
+  },
+  "ponshukan_yukinto": {
+    "name": "CoCoLo湯澤 ぽんしゅ館 & 爆彈飯糰 雪ん洞",
+    "lat": 36.93625,
+    "lng": 138.80992,
+    "source": "fallback",
+    "display": ""
+  },
+  "nakanoya_yuzawa": {
+    "name": "そば処 中野屋 湯澤本店",
+    "lat": 36.93692,
+    "lng": 138.81055,
+    "source": "fallback",
+    "display": ""
+  },
+  "ninjintei_yuzawa": {
+    "name": "越後とんかつ 人参亭",
+    "lat": 36.93092,
+    "lng": 138.80885,
+    "source": "fallback",
+    "display": ""
+  },
+  "ishin_yuzawa": {
+    "name": "越後維新 湯澤本店",
+    "lat": 36.94285,
+    "lng": 138.81325,
+    "source": "fallback",
+    "display": ""
+  },
+  "karuizawa_ski": {
+    "name": "輕井澤王子大飯店滑雪場",
+    "lat": 36.33641,
+    "lng": 138.64337,
+    "source": "nominatim",
+    "display": "軽井沢プリンスホテルスキー場, 軽井沢町, 北佐久郡, 長野県, 日本"
+  },
+  "karuizawa_outlet": {
+    "name": "輕井澤王子購物廣場 Outlet & 明治亭",
+    "lat": 36.33916,
+    "lng": 138.63311,
+    "source": "nominatim",
+    "display": "軽井沢・プリンスショッピングプラザ, 軽井沢町, 北佐久郡, 長野県, 389-0102, 日本"
+  },
+  "kyu_karuizawa_kawakamian": {
+    "name": "舊輕井澤銀座通 & 川上庵 本店",
+    "lat": 36.3578,
+    "lng": 138.6352,
+    "source": "fallback",
+    "display": ""
+  },
+  "kumoba_pond": {
+    "name": "雲場池",
+    "lat": 36.35209,
+    "lng": 138.62689,
+    "source": "nominatim",
+    "display": "Kumoba Pond, 大字軽井沢, 軽井沢町, 北佐久郡, 長野県, 日本"
+  },
+  "hoshino_sonmin": {
+    "name": "星野榆樹街小鎮 & 村民食堂",
+    "lat": 36.35939,
+    "lng": 138.59044,
+    "source": "nominatim",
+    "display": "ハルニレテラス, 国道146号, 中軽井沢, 軽井沢町, 北佐久郡, 長野県, 389-0194, 日本"
+  },
+  "karuizawa_church": {
+    "name": "輕井澤高原教會 (星降森林聖誕)",
+    "lat": 36.35822,
+    "lng": 138.58917,
+    "source": "nominatim",
+    "display": "軽井沢高原教會, 国道146号, 中軽井沢, 軽井沢町, 北佐久郡, 長野県, 389-0194, 日本"
+  },
+  "logtei_karuizawa": {
+    "name": "ろぐ亭 本店 (和牛燒肉)",
+    "lat": 36.34745,
+    "lng": 138.59385,
+    "source": "fallback",
+    "display": ""
+  },
+  "maruyama_coffee": {
+    "name": "丸山珈琲 輕井澤本店",
+    "lat": 36.34925,
+    "lng": 138.63105,
+    "source": "fallback",
+    "display": ""
+  },
+  "shibuya_parco": {
+    "name": "澀谷 PARCO (5F Gundam Base / B1 極味や)",
+    "lat": 35.66193,
+    "lng": 139.69875,
+    "source": "nominatim",
+    "display": "渋谷Parco, 1, 宇田川町, 渋谷区, 東京都, 150-8377, 日本"
+  },
+  "hikiniku_shibuya": {
+    "name": "挽肉と米 澀谷店",
+    "lat": 35.65965,
+    "lng": 139.69745,
+    "source": "fallback",
+    "display": ""
+  },
+  "katsukichi_shibuya": {
+    "name": "かつ吉 澀谷店",
+    "lat": 35.65655,
+    "lng": 139.70495,
+    "source": "fallback",
+    "display": ""
+  },
+  "ao_no_dokutsu": {
+    "name": "青之洞窟 SHIBUYA",
+    "lat": 35.66158,
+    "lng": 139.7,
+    "source": "nominatim",
+    "display": "公園通り, 神南一丁目, 神南, 渋谷区, 東京都, 150-0041, 日本"
+  },
+  "yokohama_air_cabin": {
+    "name": "YOKOHAMA AIR CABIN",
+    "lat": 35.45249,
+    "lng": 139.63499,
+    "source": "nominatim",
+    "display": "YOKOHAMA AIR CABIN, 首都高速神奈川1号横羽線, 桜木町一丁目, 真砂町, 中区, 横浜市, 神奈川県, 231-0017, 日本"
+  },
+  "yokohama_red_brick": {
+    "name": "橫濱紅磚倉庫 聖誕市集 & bills",
+    "lat": 35.4524,
+    "lng": 139.64292,
+    "source": "nominatim",
+    "display": "横浜赤レンガ倉庫, 中区, 横浜市, 神奈川県, 231-0017, 日本"
+  },
+  "katsuretsuan": {
+    "name": "勝烈庵 馬車道總本店",
+    "lat": 35.44655,
+    "lng": 139.63525,
+    "source": "fallback",
+    "display": ""
+  },
+  "yokohama_chinatown_manchinro": {
+    "name": "橫濱中華街 (萬珍樓 本店)",
+    "lat": 35.44265,
+    "lng": 139.64585,
+    "source": "fallback",
+    "display": ""
+  },
+  "shatenki_2": {
+    "name": "謝甜記 貮號店",
+    "lat": 35.44215,
+    "lng": 139.64715,
+    "source": "fallback",
+    "display": ""
+  },
+  "osanbashi_yorunoyo": {
+    "name": "大棧橋 / 山下公園 (YORUNOYO 光雕)",
+    "lat": 35.45194,
+    "lng": 139.64794,
+    "source": "nominatim",
+    "display": "横浜港大さん橋国際客船ターミナル, 大さん橋通り, 山下町, 港町, 中区, 横浜市, 神奈川県, 231-0017, 日本"
+  },
+  "unagi_shinoya": {
+    "name": "Unagi House 志の家 (志的家)",
+    "lat": 35.70262,
+    "lng": 139.81314,
+    "source": "navitime",
+    "display": "東京都墨田区太平3-19-3 昭栄ビル 1F"
+  }
+}

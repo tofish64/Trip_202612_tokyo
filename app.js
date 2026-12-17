@@ -14,6 +14,7 @@
   // State
   let activeDay = "day1"; // "all" or "day1".."day7"
   let activeTeam = "all"; // "all" | "A" | "B"
+  let activeDay4Plan = "C"; // "A" | "B" | "C" (C = full comparison / split-team view)
   let activeSkiPlan = "planA";
   let activeMapLayer = "all"; // "all" | "day1".."day7" | "backup"
   let activeFoodFilter = "全部";
@@ -558,8 +559,8 @@
       <div class="venue-facts" style="margin-bottom:0.85rem;">
         <div class="fact-item"><strong>🚆 交通動線：</strong><span>${cur.transit}</span></div>
         <div class="fact-item"><strong>🎿 裝備＆教練：</strong><span>${cur.gearAndCoach}</span></div>
-        <div class="fact-item"><strong>📅 Day 4 (12/20) 安排：</strong><span>${cur.day4Plan}</span></div>
-        <div class="fact-item"><strong>📅 Day 5 (12/21) 安排：</strong><span>${cur.day5Plan}</span></div>
+        <div class="fact-item"><strong>📅 Day 5 (12/21 一) 滑雪 D1：</strong><span>${cur.day4Plan}</span></div>
+        <div class="fact-item"><strong>📅 Day 6 (12/22 二) 滑雪 D2：</strong><span>${cur.day5Plan}</span></div>
       </div>
       <div class="pitfall-box">⚠️ <strong>實戰提醒：</strong>${cur.warning}</div>
     `;
@@ -605,6 +606,11 @@
     const teamTag = v.team
       ? `<span class="tag tag-team">${v.team === "A" ? "🤖 A隊(家庭1鋼彈)" : "🍵 B隊(家庭2&3悠閒)"}</span>`
       : "";
+    const planTag = v.planGroup
+      ? `<span class="tag ${v.planGroup === "A" ? "tag-plan-a" : "tag-plan-b"}">${
+          v.planGroup === "A" ? "🅰️ 方案A 澀谷・橫濱" : "🅱️ 方案B 輕井澤"
+        }</span>`
+      : "";
     const tagsHtml = (v.tags || [])
       .map((t) => `<span class="tag">${t}</span>`)
       .join("");
@@ -624,6 +630,7 @@
           <div class="tag-row">
             <span class="tag tag-verified">✓ 營業確認</span>
             ${teamTag}
+            ${planTag}
             ${tagsHtml}
           </div>
           <p class="venue-desc">${v.description}</p>
@@ -663,9 +670,41 @@
     container.innerHTML = daysToRender
       .map((day) => {
         const filteredItems = day.items.filter((item) => {
+          if (day.hasDay4Plans && activeDay4Plan !== "C") {
+            if (item.planGroup && item.planGroup !== activeDay4Plan) return false;
+          }
           if (!day.hasSplitTeams || activeTeam === "all") return true;
           return !item.team || item.team === activeTeam;
         });
+
+        const day4PlansHtml =
+          day.hasDay4Plans && day.planOptions
+            ? `
+          <div class="team-switcher" role="group" aria-label="12/20 方案切換">
+            <button type="button" class="team-btn day4-plan-btn ${activeDay4Plan === "C" ? "active" : ""}" data-d4plan="C">🔀 方案 C：雙城比較＆分隊全覽</button>
+            <button type="button" class="team-btn day4-plan-btn ${activeDay4Plan === "A" ? "active" : ""}" data-d4plan="A">🅰️ 只看方案 A（澀谷＋橫濱）</button>
+            <button type="button" class="team-btn day4-plan-btn ${activeDay4Plan === "B" ? "active" : ""}" data-d4plan="B">🅱️ 只看方案 B（輕井澤一日遊）</button>
+          </div>
+          <div class="plan-compare-grid">
+            ${day.planOptions
+              .map(
+                (opt) => `
+              <button type="button" class="plan-option-card ${activeDay4Plan === opt.id ? "active" : ""}" data-d4plan="${opt.id}">
+                <div class="plan-option-head">
+                  <span class="plan-badge">${opt.badge}</span>
+                </div>
+                <strong style="font-size:0.95rem;color:var(--text-primary);">${opt.title}</strong>
+                <div class="plan-meta-row">
+                  <span class="plan-meta-pill">🚄 ${opt.jrValue}</span>
+                  <span class="plan-meta-pill">⚡ ${opt.energy}</span>
+                </div>
+                <p>${opt.summary}</p>
+                <div class="plan-option-warn">${opt.warning}</div>
+              </button>`
+              )
+              .join("")}
+          </div>`
+            : "";
 
         const teamSwitcherHtml = day.hasSplitTeams
           ? `
@@ -693,6 +732,7 @@
             <div class="rain-box">
               ☔ <strong>本日雨天 / 無雪備案：</strong>${day.rainPlan}
             </div>
+            ${day4PlansHtml}
             ${teamSwitcherHtml}
           </div>
           <div class="timeline-grid">
@@ -702,9 +742,16 @@
       })
       .join("");
 
-    container.querySelectorAll(".team-btn").forEach((btn) => {
+    container.querySelectorAll(".team-btn:not(.day4-plan-btn)").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeTeam = btn.getAttribute("data-team");
+        renderItinerary();
+      });
+    });
+
+    container.querySelectorAll("[data-d4plan]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDay4Plan = btn.getAttribute("data-d4plan");
         renderItinerary();
       });
     });
@@ -714,8 +761,12 @@
         const did = btn.getAttribute("data-day-id");
         const dayObj = DATA.days.find((d) => d.id === did);
         if (!dayObj) return;
-        const stops = dayObj.items
-          .slice(0, 6)
+        const shareItems =
+          dayObj.hasDay4Plans && activeDay4Plan !== "C"
+            ? dayObj.items.filter((it) => !it.planGroup || it.planGroup === activeDay4Plan)
+            : dayObj.items;
+        const stops = shareItems
+          .slice(0, 7)
           .map((it) => `• ${it.timeSlot} ${it.name}`)
           .join("\n");
         const msg =
@@ -741,7 +792,11 @@
     DATA.days.forEach((d) => {
       d.items.forEach((item) => {
         if (item.category === "restaurant") {
-          allRestaurants.push({ ...item, area: d.areaTag });
+          let areaLabel = d.areaTag;
+          if (item.planGroup === "A") areaLabel = "澀谷·橫濱";
+          else if (item.planGroup === "B") areaLabel = "輕井澤·星野";
+          else if (d.id === "day5" || d.id === "day6") areaLabel = "越後湯澤";
+          allRestaurants.push({ ...item, area: areaLabel });
         }
       });
     });
